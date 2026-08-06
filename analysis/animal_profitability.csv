@@ -1,0 +1,4 @@
+animal,buy_cost,units_sold,fertilizer_sold,spent_animal,feed_cost,revenue,profit,profit_per_day,breakeven_day,final_money
+GOOSE,300,52,28,300.0,1030.0,5501.0,4171.0,139.03,5,7171.0
+COW,400,36,28,400.0,1060.0,12211.0,10751.0,358.37,8,13751.0
+SHEEP,500,34,28,500.0,1030.0,10913.0,9383.0,312.77,7,12383.0
