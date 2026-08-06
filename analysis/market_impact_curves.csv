@@ -1,0 +1,12 @@
+resource,side,n,n_actually_bought,inv_after,measured_price,predicted_price,match
+WHEAT,buy,10,10,9989,28,28,True
+WHEAT,buy,50,50,9949,32,32,True
+WHEAT,buy,100,95,9904,35,35,True
+WHEAT,buy,200,95,9904,35,35,True
+WHEAT,buy,400,95,9904,35,35,True
+FERTILIZER,buy,10,10,9990,102,102,True
+FERTILIZER,buy,50,29,9971,106,106,True
+FERTILIZER,buy,100,29,9971,106,106,True
+FERTILIZER,buy,200,29,9971,106,106,True
+MELON,sell,12,,9864,293,293,True
+WHEAT,sell,28,,9274,52,52,True
