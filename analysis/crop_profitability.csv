@@ -1,0 +1,6 @@
+crop,seed_cost,seeds_bought,units_sold,spent,revenue,profit,profit_per_day,breakeven_day,final_money
+WHEAT,10,15,28,150.0,1042.0,892.0,29.73,3,3892.0
+CARROT,20,15,28,300.0,1117.0,817.0,27.23,3,3817.0
+TOMATO,50,1,4,50.0,262.0,212.0,7.07,9,3212.0
+STRAWBERRY,100,1,4,100.0,839.0,739.0,24.63,11,3739.0
+MELON,80,3,12,240.0,3379.0,3139.0,104.63,11,6139.0
