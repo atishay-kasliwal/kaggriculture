@@ -59,9 +59,12 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
         seeds = private["seeds"].get(crop, 0)
 
         market = []
-        if obs.get("step", 0) == 0:
-            for _ in range(buy_land_on_turn0):
-                market.append(["BUY_LAND"])
+        # Robust to this policy being adopted mid-game, not just on the very
+        # first global turn: issue BUY_LAND until we've bought as many extra
+        # quadrants as requested, however many turns that takes.
+        n_extra_unlocked = len(me["unlocked_quadrants"]) - 1
+        for _ in range(max(0, buy_land_on_turn0 - n_extra_unlocked)):
+            market.append(["BUY_LAND"])
 
         empty_tiles = sum(
             1 for (x, y) in managed_tiles if me["tiles"][y][x] is None

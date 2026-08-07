@@ -65,7 +65,10 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
         track["money_by_day"][day] = me["money"]
 
         market = []
-        if obs.get("step", 0) == 0:
+        if "NE" not in me["unlocked_quadrants"]:
+            # Robust to this policy being adopted mid-game (not just on the
+            # very first global turn) -- e.g. the planner switching to this
+            # strategy on day 20 after a replan.
             market.append(["BUY_LAND"])
         if me["hires_today"] == 0:
             market.append(["HIRE"])
