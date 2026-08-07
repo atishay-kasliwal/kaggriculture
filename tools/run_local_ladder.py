@@ -3,9 +3,7 @@ import argparse
 import hashlib
 import itertools
 import json
-import math
 import sqlite3
-import statistics
 import sys
 import time
 from pathlib import Path
@@ -14,45 +12,8 @@ sys.path.insert(0, ".")
 
 from kaggle_environments import make
 
+from ladder_core import SCHEMA, bradley_terry
 from planner.versions import VERSIONS, make_version
-
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS runs (
-  id INTEGER PRIMARY KEY, started_at TEXT DEFAULT CURRENT_TIMESTAMP,
-  seed_count INTEGER NOT NULL, versions_json TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS games (
-  id INTEGER PRIMARY KEY, run_id INTEGER NOT NULL, seed INTEGER NOT NULL,
-  player0 TEXT NOT NULL, player1 TEXT NOT NULL, score0 REAL NOT NULL,
-  score1 REAL NOT NULL, winner INTEGER, elapsed_ms REAL NOT NULL,
-  FOREIGN KEY(run_id) REFERENCES runs(id)
-);
-CREATE TABLE IF NOT EXISTS player_results (
-  game_id INTEGER NOT NULL, player INTEGER NOT NULL, planner TEXT NOT NULL,
-  money REAL NOT NULL, animals INTEGER NOT NULL, land_quadrants INTEGER NOT NULL,
-  max_workers INTEGER NOT NULL, hires_ordered INTEGER NOT NULL,
-  agent_runtime_ms REAL NOT NULL, max_turn_ms REAL NOT NULL,
-  PRIMARY KEY(game_id, player), FOREIGN KEY(game_id) REFERENCES games(id)
-);
-CREATE TABLE IF NOT EXISTS decisions (
-  game_id INTEGER NOT NULL, player INTEGER NOT NULL, day INTEGER NOT NULL,
-  chosen_strategy TEXT NOT NULL, second_best_candidate TEXT,
-  rollout_score_best REAL, rollout_score_second REAL,
-  planning_time_ms REAL, market_state_hash TEXT, top3_json TEXT NOT NULL,
-  FOREIGN KEY(game_id) REFERENCES games(id)
-);
-CREATE TABLE IF NOT EXISTS experiments (
-  id TEXT PRIMARY KEY, title TEXT NOT NULL, status TEXT NOT NULL,
-  parent_id TEXT, planner_version TEXT, hypothesis TEXT,
-  created_at TEXT DEFAULT CURRENT_TIMESTAMP, decided_at TEXT, notes TEXT
-);
-CREATE TABLE IF NOT EXISTS run_experiments (
-  run_id INTEGER NOT NULL, experiment_id TEXT NOT NULL, planner TEXT NOT NULL,
-  PRIMARY KEY(run_id, experiment_id), FOREIGN KEY(run_id) REFERENCES runs(id),
-  FOREIGN KEY(experiment_id) REFERENCES experiments(id)
-);
-"""
 
 
 class MeasuredAgent:
@@ -165,25 +126,6 @@ def save_game(db, run_id, seed, names, scores, winner, elapsed_ms, results):
     db.commit()
 
 
-def bradley_terry(db, run_id, versions):
-    ratings = {name: 0.0 for name in versions}
-    games = db.execute(
-        "SELECT player0,player1,score0,score1 FROM games WHERE run_id=?", (run_id,)
-    ).fetchall()
-    for iteration in range(800):
-        learning_rate = 12.0 / math.sqrt(iteration + 1)
-        gradients = {name: 0.0 for name in versions}
-        for p0, p1, s0, s1 in games:
-            outcome = 1.0 if s0 > s1 else (0.0 if s0 < s1 else 0.5)
-            expected = 1.0 / (1.0 + 10 ** ((ratings[p1] - ratings[p0]) / 400.0))
-            gradients[p0] += outcome - expected
-            gradients[p1] -= outcome - expected
-        for name in versions:
-            ratings[name] += learning_rate * gradients[name]
-    floor = min(ratings.values())
-    return {name: value - floor + 1000 for name, value in ratings.items()}
-
-
 def print_dashboard(db, run_id, versions):
     ratings = bradley_terry(db, run_id, versions)
     rows = db.execute(
@@ -215,6 +157,7 @@ def main():
     parser.add_argument("--seeds", type=int, default=10)
     parser.add_argument("--start-seed", type=int, default=0)
     parser.add_argument("--db", type=Path, default=Path(".ladder/ladder.sqlite3"))
+    parser.add_argument("--dashboard", type=Path, default=Path(".ladder/dashboard.html"))
     args = parser.parse_args()
     unknown = sorted(set(args.versions) - set(VERSIONS))
     if unknown:
@@ -249,6 +192,11 @@ def main():
             )
     db.commit()
 
+    # Late import avoids a module cycle: the dashboard reuses this module's
+    # rating function. Generate once immediately, then after every game.
+    from ladder_dashboard import generate_dashboard
+    generate_dashboard(args.db, args.dashboard, run_id)
+
     pairings = list(itertools.combinations(args.versions, 2))
     total_games = args.seeds * len(pairings) * 2
     completed = 0
@@ -257,10 +205,12 @@ def main():
             for names in (pairing, pairing[::-1]):
                 scores, winner, elapsed_ms, results = play_game(seed, names)
                 save_game(db, run_id, seed, names, scores, winner, elapsed_ms, results)
+                generate_dashboard(args.db, args.dashboard, run_id)
                 completed += 1
                 print(f"[{completed}/{total_games}] seed={seed} {names[0]} {scores[0]:.0f} "
                       f"vs {names[1]} {scores[1]:.0f}")
     print_dashboard(db, run_id, args.versions)
+    print(f"Dashboard: {args.dashboard.resolve()} (auto-updated after every game)")
     print(f"Database: {args.db.resolve()} (run_id={run_id})")
 
 

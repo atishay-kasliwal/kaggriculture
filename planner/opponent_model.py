@@ -19,6 +19,8 @@ from collections import Counter
 from sim.mechanics import CROPS, ANIMALS
 from my_agents.quadrant_crop import make_agent as make_quadrant_agent, QUADRANT_TILES, NE_TILES
 from my_agents.animal_loop import make_agent as make_animal_agent
+from my_agents.dual_worker_animal import make_agent as make_dual_animal_agent
+from my_agents.multi_worker_crop import make_agent as make_multi_agent
 
 PASS_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
 
@@ -51,11 +53,18 @@ def infer_opponent_focus(opponent_farm):
                 crop_counts[tile["crop"]] += 1
             elif tile.get("animal") in ANIMALS:
                 animal_counts[tile["animal"]] += 1
+            elif tile.get("kind") == "COOP":
+                animal_counts["GOOSE"] += 0.5
+            elif tile.get("kind") == "PASTURE":
+                animal_counts["COW"] += 0.5
 
     best_crop = crop_counts.most_common(1)[0] if crop_counts else (None, 0)
     best_animal = animal_counts.most_common(1)[0] if animal_counts else (None, 0)
     if best_animal[1] == 0 and best_crop[1] == 0:
         return None
+    if best_crop[1] > 0 and best_animal[1] > 0:
+        if best_crop[1] >= best_animal[1] or best_animal[0] == "GOOSE":
+            return ("CROP", best_crop[0])
     if best_animal[1] >= best_crop[1] and best_animal[0] is not None:
         return ("ANIMAL", best_animal[0])
     return ("CROP", best_crop[0])
@@ -83,7 +92,16 @@ def mimic_opponent_policy(opponent_farm):
         return lambda obs: PASS_ACTION
     kind, name = focus
     if kind == "ANIMAL":
+        visible_workers = len(opponent_farm.get("hands", []))
+        if visible_workers > 0:
+            extra_animals = [name] * max(0, visible_workers - 1)
+            return make_dual_animal_agent(name, animal_b=name, extra_animals=extra_animals)
         return make_animal_agent(name)
     wait = CROPS[name]["max_yield_day"]
-    tiles = _tiles_for_quadrants(opponent_farm.get("unlocked_quadrants", ["NW"]))
+    unlocked_quadrants = opponent_farm.get("unlocked_quadrants", ["NW"])
+    visible_workers = len(opponent_farm.get("hands", []))
+    if len(unlocked_quadrants) > 1 or visible_workers > 0:
+        target_quadrants = max(2, min(4, max(len(unlocked_quadrants), visible_workers + 1)))
+        return make_multi_agent(name, wait_days=wait, target_quadrants=target_quadrants)
+    tiles = _tiles_for_quadrants(unlocked_quadrants)
     return make_quadrant_agent(name, wait_days=wait, tiles=tiles)

@@ -11,7 +11,26 @@ Phase 10 polish once this simpler version is proven out.
 from sim.value import rank_policies
 from sim.obs_adapter import from_obs
 from . import candidates as candidate_module
-from .opponent_model import mimic_opponent_policy
+from .opponent_model import infer_opponent_focus, mimic_opponent_policy
+
+
+def _filtered_candidates(obs, candidates):
+    """Drop obviously-too-slow openings once the public board shows a crop rush.
+
+    Replay-backed losses showed the largest misses came from doubling down
+    on triple/quad herd expansion after MELON-led boards were already
+    visible. Keep the full pool for information-poor openings, but trim the
+    slowest herd escalations once the opponent has revealed a crop tempo
+    plan.
+    """
+    focus = infer_opponent_focus(obs["farms"][1 - obs["player"]])
+    if obs["day"] <= 5 and focus and focus[0] == "CROP":
+        return {
+            label: factory
+            for label, factory in candidates.items()
+            if not (label.startswith("triple_") or label.startswith("quad_"))
+        }
+    return candidates
 
 
 def choose_strategy(obs, config, horizon_days, candidates=None, model_opponent=True):
@@ -36,6 +55,7 @@ def choose_strategy(obs, config, horizon_days, candidates=None, model_opponent=T
     (planner/opponent_model.py) instead of assuming they're idle."""
     game_state = from_obs(obs)
     cands = candidates or candidate_module.default_candidates()
+    cands = _filtered_candidates(obs, cands)
 
     opponent_policy_fn = None
     if model_opponent:

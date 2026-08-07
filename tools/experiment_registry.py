@@ -3,7 +3,7 @@ import argparse
 import sqlite3
 from pathlib import Path
 
-from run_local_ladder import SCHEMA
+from ladder_core import SCHEMA
 
 
 STATUSES = ("planned", "testing", "accepted", "rejected", "inconclusive")

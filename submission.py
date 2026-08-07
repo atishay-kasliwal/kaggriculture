@@ -882,7 +882,7 @@ def from_obs(obs):
 
 
 # ============================================================================
-# sim/value.py -- ROI estimator: simulated-rollout money delta per candidate.
+# sim/value.py -- rollout scorer aligned with win margin, not just own bank.
 # ============================================================================
 
 PASS_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
@@ -890,6 +890,11 @@ PASS_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
 
 def _idle_policy(obs):
     return PASS_ACTION
+
+
+def _money_margin(game_state):
+    farms = game_state["farms"]
+    return farms[0]["money"] - farms[1]["money"]
 
 
 def run_policy(game_state, config, policy_fn, turns, opponent_policy_fn=None):
@@ -908,7 +913,7 @@ def expected_value(game_state, config, candidate_policy_fn, horizon_days,
     baseline_fn = baseline_policy_fn or _idle_policy
     candidate_final = run_policy(game_state, config, candidate_policy_fn, turns, opponent_policy_fn)
     baseline_final = run_policy(game_state, config, baseline_fn, turns, opponent_policy_fn)
-    return candidate_final["farms"][0]["money"] - baseline_final["farms"][0]["money"]
+    return _money_margin(candidate_final) - _money_margin(baseline_final)
 
 
 def turns_per_day_default(config):
@@ -918,14 +923,10 @@ def turns_per_day_default(config):
 def rank_policies(game_state, config, named_policies, horizon_days,
                    baseline_policy_fn=None, opponent_policy_fn=None):
     turns = horizon_days * turns_per_day_default(config)
-    baseline_fn = baseline_policy_fn or _idle_policy
-    baseline_final = run_policy(game_state, config, baseline_fn, turns, opponent_policy_fn)
-    baseline_money = baseline_final["farms"][0]["money"]
-
     results = []
     for label, policy_fn in named_policies.items():
         candidate_final = run_policy(game_state, config, policy_fn, turns, opponent_policy_fn)
-        value = candidate_final["farms"][0]["money"] - baseline_money
+        value = _money_margin(candidate_final)
         results.append((label, value))
     return sorted(results, key=lambda kv: -kv[1])
 
@@ -1494,11 +1495,18 @@ def infer_opponent_focus(opponent_farm):
                 crop_counts[tile["crop"]] += 1
             elif tile.get("animal") in ANIMALS:
                 animal_counts[tile["animal"]] += 1
+            elif tile.get("kind") == "COOP":
+                animal_counts["GOOSE"] += 0.5
+            elif tile.get("kind") == "PASTURE":
+                animal_counts["COW"] += 0.5
 
     best_crop = crop_counts.most_common(1)[0] if crop_counts else (None, 0)
     best_animal = animal_counts.most_common(1)[0] if animal_counts else (None, 0)
     if best_animal[1] == 0 and best_crop[1] == 0:
         return None
+    if best_crop[1] > 0 and best_animal[1] > 0:
+        if best_crop[1] >= best_animal[1] or best_animal[0] == "GOOSE":
+            return ("CROP", best_crop[0])
     if best_animal[1] >= best_crop[1] and best_animal[0] is not None:
         return ("ANIMAL", best_animal[0])
     return ("CROP", best_crop[0])
@@ -1510,9 +1518,18 @@ def mimic_opponent_policy(opponent_farm):
         return lambda obs: PASS_ACTION
     kind, name = focus
     if kind == "ANIMAL":
+        visible_workers = len(opponent_farm.get("hands", []))
+        if visible_workers > 0:
+            extra_animals = [name] * max(0, visible_workers - 1)
+            return make_dual_animal_agent(name, animal_b=name, extra_animals=extra_animals)
         return make_animal_agent(name)
     wait = CROPS[name]["max_yield_day"]
-    tiles = _tiles_for_quadrants(opponent_farm.get("unlocked_quadrants", ["NW"]))
+    unlocked_quadrants = opponent_farm.get("unlocked_quadrants", ["NW"])
+    visible_workers = len(opponent_farm.get("hands", []))
+    if len(unlocked_quadrants) > 1 or visible_workers > 0:
+        target_quadrants = max(2, min(4, max(len(unlocked_quadrants), visible_workers + 1)))
+        return make_multi_agent(name, wait_days=wait, target_quadrants=target_quadrants)
+    tiles = _tiles_for_quadrants(unlocked_quadrants)
     return make_quadrant_agent(name, wait_days=wait, tiles=tiles)
 
 
@@ -1531,10 +1548,21 @@ def default_candidates():
             )
         )
 
+    for crop in ("WHEAT", "CARROT"):
+        candidates[f"multi_worker_{crop}_2q"] = (
+            lambda crop=crop: make_multi_agent(
+                crop, wait_days=CROP_INFO[crop]["max_yield_day"],
+                target_quadrants=2,
+            )
+        )
+
     for a, b in [("COW", "COW"), ("COW", "SHEEP")]:
         candidates[f"dual_{a}_{b}"] = (
             lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
         )
+    candidates["dual_GOOSE_GOOSE"] = (
+        lambda: make_dual_animal_agent("GOOSE", animal_b="GOOSE")
+    )
 
     candidates["triple_COW_SHEEP_GOOSE"] = (
         lambda: make_dual_animal_agent("COW", animal_b="SHEEP", extra_animals=["GOOSE"])
@@ -1556,9 +1584,21 @@ def default_candidates():
 # planner/search.py -- score every candidate via a simulated rollout.
 # ============================================================================
 
+def _filtered_candidates(obs, candidates):
+    focus = infer_opponent_focus(obs["farms"][1 - obs["player"]])
+    if obs["day"] <= 5 and focus and focus[0] == "CROP":
+        return {
+            label: factory
+            for label, factory in candidates.items()
+            if not (label.startswith("triple_") or label.startswith("quad_"))
+        }
+    return candidates
+
+
 def choose_strategy(obs, config, horizon_days, candidates=None, model_opponent=True):
     game_state = from_obs(obs)
     cands = candidates or default_candidates()
+    cands = _filtered_candidates(obs, cands)
 
     opponent_policy_fn = None
     if model_opponent:
@@ -1647,17 +1687,38 @@ def _suppress_wasted_purchases(action, days_remaining):
 
 
 def make_planner_agent(config, horizon_days="remaining", replan_interval_days=5,
-                        season_days=None, candidates=None, verbose=False):
+                        season_days=None, candidates=None, verbose=False,
+                        early_replan_turns=6, early_replan_days=3):
     if season_days is None:
         turns_per_day = _cfg_get(config, "turnsPerDay", 24)
         episode_steps = _cfg_get(config, "episodeSteps", 720)
         season_days = episode_steps // turns_per_day
-    state = {"active_label": None, "active_agent": None, "last_replan_day": -1, "history": []}
+    else:
+        turns_per_day = _cfg_get(config, "turnsPerDay", 24)
+    state = {
+        "active_label": None,
+        "active_agent": None,
+        "last_replan_day": -1,
+        "last_replan_step": -10**9,
+        "last_opponent_focus": None,
+        "history": [],
+    }
 
     def agent(obs):
         day = obs["day"]
+        step = obs.get("step", day * turns_per_day + obs.get("hour", 0))
+        opponent_focus = infer_opponent_focus(obs["farms"][1 - obs["player"]])
+        focus_changed = opponent_focus is not None and opponent_focus != state["last_opponent_focus"]
+        opening_refresh_due = (
+            early_replan_turns is not None
+            and early_replan_turns > 0
+            and day < early_replan_days
+            and step - state["last_replan_step"] >= early_replan_turns
+        )
         should_replan = (
             state["active_agent"] is None
+            or focus_changed
+            or opening_refresh_due
             or day - state["last_replan_day"] >= replan_interval_days
         )
         if should_replan:
@@ -1668,6 +1729,8 @@ def make_planner_agent(config, horizon_days="remaining", replan_interval_days=5,
             state["active_label"] = label
             state["active_agent"] = active_agent
             state["last_replan_day"] = day
+            state["last_replan_step"] = step
+            state["last_opponent_focus"] = opponent_focus
             state["history"].append((day, label, ranked[:3]))
             if verbose:
                 print(f"[planner] day {day}: replanned -> {label}  top3={ranked[:3]}")

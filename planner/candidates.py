@@ -17,7 +17,8 @@ def default_candidates():
     # A 50-seed / 100-real-game paired validation recorded 600 replans.
     # None selected a single-tile crop, single-quadrant crop, or single-
     # animal candidate. Omitting those 13 dominated candidates keeps the
-    # full search below Kaggle's 1s actTimeout after labor expansion.
+    # search lean, while still leaving room for a few targeted counter-
+    # openers added after replay-backed Kaggle loss review.
 
     # NW+NE melon scaled with a hired hand -- see Phase 4/5: this beats the
     # single-farmer NW+NE variant by ~$5000/30d, so it's worth having in
@@ -27,6 +28,17 @@ def default_candidates():
             lambda quadrants=quadrants: make_multi_agent(
                 "MELON", wait_days=CROP_INFO["MELON"]["max_yield_day"],
                 target_quadrants=quadrants,
+            )
+        )
+
+    # Fast-income counter-openers: public losses showed the herd-heavy pool
+    # was missing answers to melon floods and goose/wheat tempo starts.
+    for crop in ("WHEAT", "CARROT"):
+        candidates[f"multi_worker_{crop}_2q"] = (
+            lambda crop=crop: make_multi_agent(
+                crop,
+                wait_days=CROP_INFO[crop]["max_yield_day"],
+                target_quadrants=2,
             )
         )
 
@@ -41,6 +53,9 @@ def default_candidates():
         candidates[f"dual_{a}_{b}"] = (
             lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
         )
+    candidates["dual_GOOSE_GOOSE"] = (
+        lambda: make_dual_animal_agent("GOOSE", animal_b="GOOSE")
+    )
 
     # Extra hands are extremely cheap, but only useful when each owns a
     # compact operation. Diversifying products also avoids driving one

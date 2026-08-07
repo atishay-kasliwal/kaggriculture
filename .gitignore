@@ -1,6 +1,9 @@
 .venv/
+.vendor/
 __pycache__/
 *.pyc
 replays/*.json
 .DS_Store
 .ladder/
+dashboard-react/node_modules/
+dashboard-react/dist/

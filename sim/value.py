@@ -1,9 +1,10 @@
-"""Phase 4: ROI estimator. Given the Phase 3 simulator, turn any candidate
-policy (a plain agent(obs) function -- Phase 1/2 agents work unmodified via
-sim/obs_adapter.py) into a comparable $/day number: roll the candidate
-forward from the current state, roll a baseline (default: idle/PASS)
-forward from the same state, and return the money delta. That delta is
-directly usable by Phase 5's search to rank candidate intents.
+"""Phase 4: rollout scorer for planner/search.py.
+
+Early versions ranked candidates by *our own ending money* versus an idle
+baseline. Public Kaggle losses exposed the flaw in that objective: a policy
+can make respectable money and still lose badly if the opponent compounds
+faster. The competition is won by final bank *relative to the opponent*, so
+planner search should score that margin directly.
 """
 import copy
 
@@ -15,6 +16,11 @@ PASS_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
 
 def _idle_policy(obs):
     return PASS_ACTION
+
+
+def _money_margin(game_state):
+    farms = game_state["farms"]
+    return farms[0]["money"] - farms[1]["money"]
 
 
 def run_policy(game_state, config, policy_fn, turns, opponent_policy_fn=None):
@@ -32,24 +38,26 @@ def run_policy(game_state, config, policy_fn, turns, opponent_policy_fn=None):
 
 def expected_value(game_state, config, candidate_policy_fn, horizon_days,
                     baseline_policy_fn=None, opponent_policy_fn=None, turns_per_day=24):
-    """Money delta over `horizon_days` between candidate_policy_fn and
-    baseline_policy_fn (default: idle) as player 0, from the same starting
-    state. Positive means the candidate is worth taking over doing nothing
-    else; this is what Phase 5's search ranks candidate intents by."""
+    """Margin delta over `horizon_days` between candidate_policy_fn and an
+    optional baseline (default: idle) as player 0.
+
+    Positive means the candidate improves our final lead versus the
+    opponent, not merely our absolute bank.
+    """
     turns = horizon_days * turns_per_day
     baseline_fn = baseline_policy_fn or _idle_policy
 
     candidate_final = run_policy(game_state, config, candidate_policy_fn, turns, opponent_policy_fn)
     baseline_final = run_policy(game_state, config, baseline_fn, turns, opponent_policy_fn)
 
-    return candidate_final["farms"][0]["money"] - baseline_final["farms"][0]["money"]
+    return _money_margin(candidate_final) - _money_margin(baseline_final)
 
 
 def rank_policies(game_state, config, named_policies, horizon_days,
                    baseline_policy_fn=None, opponent_policy_fn=None):
-    """named_policies: {label: policy_fn}. Returns [(label, expected_value), ...]
-    sorted best first. Each policy is compared against the SAME baseline
-    rollout, computed once and reused (not once per candidate).
+    """named_policies: {label: policy_fn}. Returns [(label, rollout_margin), ...]
+    sorted best first. Each policy is scored on its own simulated final
+    margin versus the opponent.
 
     opponent_policy_fn (Phase 9): defaults to idle/PASS like everywhere
     else in this module, but planner/search.py passes a policy that mimics
@@ -59,14 +67,10 @@ def rank_policies(game_state, config, named_policies, horizon_days,
     each candidate makes their likely future selling show up as real price
     pressure in the simulation -- no separate discount formula needed."""
     turns = horizon_days * turns_per_day_default(config)
-    baseline_fn = baseline_policy_fn or _idle_policy
-    baseline_final = run_policy(game_state, config, baseline_fn, turns, opponent_policy_fn)
-    baseline_money = baseline_final["farms"][0]["money"]
-
     results = []
     for label, policy_fn in named_policies.items():
         candidate_final = run_policy(game_state, config, policy_fn, turns, opponent_policy_fn)
-        value = candidate_final["farms"][0]["money"] - baseline_money
+        value = _money_margin(candidate_final)
         results.append((label, value))
     return sorted(results, key=lambda kv: -kv[1])
 
