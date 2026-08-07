@@ -8,13 +8,22 @@ is the real constraint on whether buying land pays off.
 from my_agents.single_crop_loop import CROP_INFO
 
 QUADRANT_TILES = [(x, y) for x in range(5) for y in range(5)]  # NW quadrant
+NE_TILES = [(x, y) for x in range(5, 10) for y in range(5)]
 MAX_SEED_STOCK = 15  # don't buy more seeds than one farmer can plausibly tend
 
 
-def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
+def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
+                tiles=None, buy_land_on_turn0=0):
+    """tiles: which board tiles this agent manages (default: NW quadrant only).
+    LOCKED tiles are simply skipped by tile_need, so it's safe to include
+    not-yet-purchased tiles (e.g. NE_TILES) up front -- they become workable
+    the turn BUY_LAND actually unlocks them.
+    buy_land_on_turn0: issue this many BUY_LAND orders on the very first
+    turn (e.g. 1 to unlock NE before farming it)."""
     info = CROP_INFO[crop]
     seed_cost = info["seed_cost"]
     harvest_wait = wait_days if wait_days is not None else info["max_yield_day"]
+    managed_tiles = tiles if tiles is not None else QUADRANT_TILES
 
     if track is None:
         track = {}
@@ -50,8 +59,12 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
         seeds = private["seeds"].get(crop, 0)
 
         market = []
+        if obs.get("step", 0) == 0:
+            for _ in range(buy_land_on_turn0):
+                market.append(["BUY_LAND"])
+
         empty_tiles = sum(
-            1 for (x, y) in QUADRANT_TILES if me["tiles"][y][x] is None
+            1 for (x, y) in managed_tiles if me["tiles"][y][x] is None
         )
         room = max_seed_stock - seeds
         if room > 0 and empty_tiles > 0 and me["money"] >= seed_cost:
@@ -67,7 +80,7 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
 
         # find nearest tile needing action, preferring urgency then distance
         candidates = []
-        for (x, y) in QUADRANT_TILES:
+        for (x, y) in managed_tiles:
             need = tile_need(me["tiles"][y][x], day)
             if need is not None and not (need == 2 and seeds == 0):
                 dist = abs(x - fx) + abs(y - fy)

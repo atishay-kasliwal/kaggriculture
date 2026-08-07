@@ -14,7 +14,7 @@ CROP_INFO = {
     "CARROT":     {"seed_cost": 20,  "first_yield_day": 2,  "max_yield_day": 3,  "bonus_start": 2,  "ongoing": False},
     "TOMATO":     {"seed_cost": 50,  "first_yield_day": 8,  "max_yield_day": 11, "bonus_start": None, "ongoing": True},
     "STRAWBERRY": {"seed_cost": 100, "first_yield_day": 10, "max_yield_day": 16, "bonus_start": None, "ongoing": True},
-    "MELON":      {"seed_cost": 80,  "first_yield_day": 10, "max_yield_day": 10, "bonus_start": 6,  "ongoing": False},
+    "MELON":      {"seed_cost": 80,  "first_yield_day": 10, "max_yield_day": 12, "bonus_start": 6,  "ongoing": False},
 }
 
 FERTILIZER_COST = 100
