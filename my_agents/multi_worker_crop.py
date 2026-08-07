@@ -6,15 +6,20 @@ pay for itself, since HIRE costs only $1 for the day's first hand.
 """
 from my_agents.single_crop_loop import CROP_INFO
 from my_agents.quadrant_crop import QUADRANT_TILES, NE_TILES
-from my_agents.path_planner import next_op_for_crop
-
-MAX_SEED_STOCK = 25
+from my_agents.path_planner import next_op_for_crop, data_driven_seed_cap
 
 
-def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
+def make_agent(crop, wait_days=None, track=None, max_seed_stock=None):
+    """max_seed_stock: defaults to path_planner's data_driven_seed_cap over
+    both workers' combined 50-tile pool (Phase 8) -- the old flat 25 was
+    exactly the residual stranded-seed count Phase 6's endgame guard left
+    behind (buying faster than two workers could plant, not just buying
+    too late), so this is the actual fix for that, not just a comment."""
     info = CROP_INFO[crop]
     seed_cost = info["seed_cost"]
     harvest_wait = wait_days if wait_days is not None else info["max_yield_day"]
+    if max_seed_stock is None:
+        max_seed_stock = data_driven_seed_cap(QUADRANT_TILES + NE_TILES)
 
     if track is None:
         track = {}
@@ -46,6 +51,9 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK):
         empty_tiles = sum(1 for (x, y) in all_tiles if me["tiles"][y][x] is None)
         room = max_seed_stock - seeds
         if room > 0 and empty_tiles > 0 and me["money"] >= seed_cost:
+            # `4` is a per-turn pacing cap only -- room (data_driven_seed_cap)
+            # already bounds total exposure; this just paces how many turns
+            # restocking takes, immaterial against a 24-turn day.
             n = min(room, empty_tiles, 4)
             market.append(["BUY_SEED", crop, n])
             track["spent"] += seed_cost * n

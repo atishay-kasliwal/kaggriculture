@@ -94,6 +94,11 @@ def main():
         agent = make_crop_agent(crop)
         all_errors += replay_and_compare(agent, steps=5 * 24, seed=42, label=f"crop[{crop}]")
 
+    # fertilize=True wasn't covered above (BUY_PRODUCT -> PICKUP -> FERTILIZE
+    # chain, live market-priced spend tracking) until Phase 8 caught the gap.
+    fert_agent = make_crop_agent("STRAWBERRY", fertilize=True)
+    all_errors += replay_and_compare(fert_agent, steps=15 * 24, seed=77, label="crop[STRAWBERRY fertilize=True]")
+
     # Animals: exercise BUILD_COOP/BUILD_PASTURE, BUY_ANIMAL, PICKUP, PLACE,
     # FEED, CARE, COLLECT_FERTILIZER, animal HARVEST.
     for animal in ["GOOSE", "COW", "SHEEP"]:

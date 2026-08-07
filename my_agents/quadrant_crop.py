@@ -6,25 +6,28 @@ watered/harvested per day, since that -- not the $1k-4k sticker price --
 is the real constraint on whether buying land pays off.
 """
 from my_agents.single_crop_loop import CROP_INFO
-from my_agents.path_planner import next_op_for_crop
+from my_agents.path_planner import next_op_for_crop, data_driven_seed_cap
 
 QUADRANT_TILES = [(x, y) for x in range(5) for y in range(5)]  # NW quadrant
 NE_TILES = [(x, y) for x in range(5, 10) for y in range(5)]
-MAX_SEED_STOCK = 15  # don't buy more seeds than one farmer can plausibly tend
 
 
-def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
+def make_agent(crop, wait_days=None, track=None, max_seed_stock=None,
                 tiles=None, buy_land_on_turn0=0):
     """tiles: which board tiles this agent manages (default: NW quadrant only).
     LOCKED tiles are simply skipped by tile_need, so it's safe to include
     not-yet-purchased tiles (e.g. NE_TILES) up front -- they become workable
     the turn BUY_LAND actually unlocks them.
     buy_land_on_turn0: issue this many BUY_LAND orders on the very first
-    turn (e.g. 1 to unlock NE before farming it)."""
+    turn (e.g. 1 to unlock NE before farming it).
+    max_seed_stock: defaults to path_planner's data_driven_seed_cap (Phase 8)
+    rather than a flat guess -- override only if you have a reason to."""
     info = CROP_INFO[crop]
     seed_cost = info["seed_cost"]
     harvest_wait = wait_days if wait_days is not None else info["max_yield_day"]
     managed_tiles = tiles if tiles is not None else QUADRANT_TILES
+    if max_seed_stock is None:
+        max_seed_stock = data_driven_seed_cap(managed_tiles)
 
     if track is None:
         track = {}
@@ -60,6 +63,10 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
         )
         room = max_seed_stock - seeds
         if room > 0 and empty_tiles > 0 and me["money"] >= seed_cost:
+            # The `3` here is just a per-turn pacing cap, not a risk threshold:
+            # room already bounds total exposure (data_driven_seed_cap), so
+            # this only controls how many turns restocking takes -- immaterial
+            # against a 24-turn day.
             n = min(room, empty_tiles, 3)
             market.append(["BUY_SEED", crop, n])
             track["spent"] += seed_cost * n

@@ -13,13 +13,22 @@ from sim.obs_adapter import from_obs
 from . import candidates as candidate_module
 
 
-def choose_strategy(obs, config, horizon_days=7, candidates=None):
+def choose_strategy(obs, config, horizon_days, candidates=None):
     """Returns (best_label, best_agent, ranked=[(label, value), ...] best-first).
     Uses rank_policies (one shared idle-baseline rollout) rather than calling
     expected_value per candidate -- that would recompute the same baseline
     rollout once per candidate for no reason, roughly doubling wall time at
     exactly the horizon length (a full season, worst case) where it matters
-    most for staying under the 1s actTimeout."""
+    most for staying under the 1s actTimeout.
+
+    horizon_days has no default on purpose (Phase 8): a fixed short horizon
+    like 7 is dangerously myopic in this game -- it's exactly the value that
+    caused this same search to lock onto GOOSE over COW/SHEEP for an entire
+    season in Phase 5, because a 7-day window can't see a first yield that
+    lands on day 8. planner/executor.py always computes an explicit
+    "remaining season length" horizon; any other caller has to make a
+    conscious choice instead of silently inheriting that already-proven-wrong
+    default."""
     game_state = from_obs(obs)
     cands = candidates or candidate_module.default_candidates()
 

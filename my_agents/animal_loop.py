@@ -13,6 +13,12 @@ ANIMAL_INFO = {
 }
 
 TILE = (4, 4)
+# Not a capital-risk threshold like a seed cap: unlike seeds, unused wheat
+# has a real sell-back path (SELL WHEAT), so overbuying here just becomes
+# sellable shed inventory rather than sunk cost -- tools/measure_liquidation.py
+# confirmed shed inventory always ends up clean. This is purely a batching
+# choice: how many days of feed to fetch per PICKUP trip, trading a few
+# extra shed-adjacent round-trips against a larger one-time inventory draw.
 WHEAT_STOCK_BATCH = 10
 
 

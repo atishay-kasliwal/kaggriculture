@@ -29,6 +29,24 @@ def crop_tile_need(tile, day, crop, harvest_wait):
     return None
 
 
+# Measured empirically in Phase 1 (tools/measure_land_roi.py): one worker
+# with greedy nearest-need movement sustains ~10 tiles/day of watering out
+# of a 25-tile quadrant. Not a guess -- an observed throughput ratio, reused
+# here (Phase 8) so seed-stock caps are derived from it instead of the
+# arbitrary flat numbers quadrant_crop.py and multi_worker_crop.py each
+# used to carry (15 and 25 respectively).
+MEASURED_TILES_PER_WORKER_PER_DAY_RATIO = 10 / 25
+
+
+def data_driven_seed_cap(managed_tiles):
+    """Never hold more unplanted seed stock than a worker can plausibly
+    plant-and-cycle-through. Seeds have no sell-back path once bought (see
+    Phase 6's endgame purchase guard), so overbuying relative to real
+    throughput is pure sunk cost -- this is exactly what Phase 6 found: 23
+    stranded MELON seeds in multi_worker_crop.py's old flat cap of 25."""
+    return max(1, round(len(managed_tiles) * MEASURED_TILES_PER_WORKER_PER_DAY_RATIO))
+
+
 def next_op_for_crop(me, tiles, pos, day, crop, harvest_wait, seeds_available):
     """Nearest-need greedy step: move toward the most urgent managed tile, or
     act on it if already standing there."""

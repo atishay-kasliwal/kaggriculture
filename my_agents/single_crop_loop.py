@@ -17,7 +17,7 @@ CROP_INFO = {
     "MELON":      {"seed_cost": 80,  "first_yield_day": 10, "max_yield_day": 12, "bonus_start": 6,  "ongoing": False},
 }
 
-FERTILIZER_COST = 100
+FERTILIZER_COST = 100  # base price fallback only -- the live market quote is used when available (see wants_fertilize below)
 TILE = (4, 4)
 
 
@@ -92,9 +92,16 @@ def make_agent(crop, track=None, wait_days=None, fertilize=False):
                 farmer_op = ["FERTILIZE"]
             elif wants_fertilize and private["shed"].get("FERTILIZER", 0) > 0:
                 farmer_op = ["PICKUP", "FERTILIZER", 1]
-            elif wants_fertilize and me["money"] >= FERTILIZER_COST:
+            elif wants_fertilize and me["money"] >= obs["market"]["prices"].get("FERTILIZER", FERTILIZER_COST):
+                # FERTILIZER is market-priced, not fixed -- use the live quote
+                # for both the affordability check and the tracked spend
+                # (Phase 8: FERTILIZER_COST was previously used for both,
+                # which is fine as a rough gate but made track["spent"], and
+                # therefore every downstream revenue/profit calculation, only
+                # approximately right whenever the price had actually moved).
+                live_price = obs["market"]["prices"].get("FERTILIZER", FERTILIZER_COST)
                 market.append(["BUY_PRODUCT", "FERTILIZER", 1])
-                track["spent"] += FERTILIZER_COST
+                track["spent"] += live_price
                 track["fertilizer_bought"] += 1
             elif tile["yield_units"] > 0 and (ongoing or age >= harvest_wait):
                 farmer_op = ["HARVEST"]

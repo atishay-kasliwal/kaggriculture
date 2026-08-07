@@ -45,13 +45,31 @@ def _suppress_wasted_purchases(action, days_remaining):
 
 
 def make_planner_agent(config, horizon_days="remaining", replan_interval_days=5,
-                        season_days=30, candidates=None, verbose=False):
+                        season_days=None, candidates=None, verbose=False):
     """horizon_days: an int, or "remaining" (default) to evaluate each
     candidate over the rest of the season. A short fixed horizon is
     dangerously myopic here -- e.g. a 7-day window can't see COW/SHEEP's
     payoff at all (their first yield lands on day 8), so it locks onto a
     fast-starting but much worse long-run choice (GOOSE) and never
-    reconsiders. See tools/run_planner_headtohead.py's horizon sweep."""
+    reconsiders. See tools/run_planner_headtohead.py's horizon sweep.
+
+    season_days: defaults to config["episodeSteps"] / config["turnsPerDay"]
+    (derived from the actual game config, not assumed to be 30) so this
+    still works correctly under a non-default episodeSteps.
+
+    replan_interval_days: NOT ROI-derived -- there's no clean "ROI of
+    replanning" the way there's an ROI of buying land. It trades search
+    freshness against compute; at ~2-4ms average per full candidate search
+    (tools/run_planner_headtohead.py), a much shorter interval would still
+    fit comfortably in the 1s actTimeout, so 5 is a conservative, safe
+    default rather than a load-bearing threshold. The two safety nets below
+    (endgame purchase guard, emergency_handler) run every turn regardless
+    of replan cadence, which is what actually keeps the gap between
+    replans from mattering much."""
+    if season_days is None:
+        turns_per_day = config.get("turnsPerDay", 24) if isinstance(config, dict) else getattr(config, "turnsPerDay", 24)
+        episode_steps = config.get("episodeSteps", 720) if isinstance(config, dict) else getattr(config, "episodeSteps", 720)
+        season_days = episode_steps // turns_per_day
     state = {"active_label": None, "active_agent": None, "last_replan_day": -1, "history": []}
 
     def agent(obs):
