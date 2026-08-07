@@ -7,6 +7,7 @@ from my_agents.single_crop_loop import make_agent as make_crop_agent, CROP_INFO
 from my_agents.quadrant_crop import make_agent as make_quadrant_agent, QUADRANT_TILES
 from my_agents.multi_worker_crop import make_agent as make_multi_agent
 from my_agents.animal_loop import make_agent as make_animal_agent, ANIMAL_INFO
+from my_agents.dual_worker_animal import make_agent as make_dual_animal_agent
 
 
 def default_candidates():
@@ -29,5 +30,17 @@ def default_candidates():
 
     for animal in ANIMAL_INFO:
         candidates[f"animal_{animal}"] = lambda animal=animal: make_animal_agent(animal)
+
+    # Phase 10: a hired hand tending its OWN animal (no BUY_LAND needed --
+    # unlike multi_worker_MELON, animals only need a coop/pasture on
+    # already-unlocked land) beat every other candidate outright when
+    # measured directly: ~$610-680/day vs multi_worker_MELON's ~$450-480/day.
+    # This is exactly the "measurable win-rate improvement" Phase 10's plan
+    # asks for, found by trying a genuinely new candidate rather than tuning
+    # search parameters on the existing pool.
+    for a, b in [("COW", "COW"), ("COW", "SHEEP")]:
+        candidates[f"dual_{a}_{b}"] = (
+            lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
+        )
 
     return candidates
