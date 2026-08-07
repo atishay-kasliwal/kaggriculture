@@ -1,0 +1,254 @@
+{
+  "available": true,
+  "avgElapsedMs": 1212.6259893142585,
+  "completedAt": "2026-08-07T21:16:16Z",
+  "completedGames": 5700,
+  "config": {
+    "animals": [
+      "COW",
+      "SHEEP",
+      "GOOSE"
+    ],
+    "crops": [
+      "WHEAT",
+      "CARROT",
+      "MELON"
+    ],
+    "episode_steps": 720,
+    "families": [
+      "single_tile_crop",
+      "solo_crop",
+      "multi_crop",
+      "animal",
+      "hybrid"
+    ],
+    "log_steps": false,
+    "max_herd_size": 3,
+    "max_hybrid_extra_animals": 0,
+    "multi_quadrants": [
+      2,
+      3
+    ],
+    "operating_reserves": [
+      800
+    ],
+    "save_replays_dir": null,
+    "seeds": 1,
+    "solo_quadrants": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "start_seed": 0,
+    "transition_days": [
+      6,
+      8
+    ]
+  },
+  "elapsedWallSeconds": 8736.456083,
+  "estimatedFinishAt": "2026-08-07T21:16:16Z",
+  "etaSeconds": 0.0,
+  "generatedAt": "2026-08-07T21:43:23.456083Z",
+  "matchupCount": 5700,
+  "notes": "Broad logged pass started 2026-08-07",
+  "progress": 1.0,
+  "recentGames": [
+    {
+      "elapsedMs": 866.118666017428,
+      "gameId": 5700,
+      "scenario0": "solo_WHEAT_4q",
+      "scenario1": "solo_WHEAT_3q",
+      "score0": 0.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": null
+    },
+    {
+      "elapsedMs": 697.299292020034,
+      "gameId": 5699,
+      "scenario0": "solo_WHEAT_3q",
+      "scenario1": "solo_WHEAT_4q",
+      "score0": 0.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": null
+    },
+    {
+      "elapsedMs": 968.0211670347489,
+      "gameId": 5698,
+      "scenario0": "solo_WHEAT_4q",
+      "scenario1": "solo_WHEAT_2q",
+      "score0": 0.0,
+      "score1": 4148.0,
+      "seed": 0,
+      "winner": 1
+    },
+    {
+      "elapsedMs": 889.1345839947462,
+      "gameId": 5697,
+      "scenario0": "solo_WHEAT_2q",
+      "scenario1": "solo_WHEAT_4q",
+      "score0": 3538.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": 0
+    },
+    {
+      "elapsedMs": 862.9353329888545,
+      "gameId": 5696,
+      "scenario0": "solo_WHEAT_3q",
+      "scenario1": "solo_WHEAT_2q",
+      "score0": 0.0,
+      "score1": 4148.0,
+      "seed": 0,
+      "winner": 1
+    },
+    {
+      "elapsedMs": 861.0612910124473,
+      "gameId": 5695,
+      "scenario0": "solo_WHEAT_2q",
+      "scenario1": "solo_WHEAT_3q",
+      "score0": 3538.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": 0
+    },
+    {
+      "elapsedMs": 846.7932079802267,
+      "gameId": 5694,
+      "scenario0": "solo_WHEAT_4q",
+      "scenario1": "solo_WHEAT_1q",
+      "score0": 0.0,
+      "score1": 6598.0,
+      "seed": 0,
+      "winner": 1
+    },
+    {
+      "elapsedMs": 832.3137080296874,
+      "gameId": 5693,
+      "scenario0": "solo_WHEAT_1q",
+      "scenario1": "solo_WHEAT_4q",
+      "score0": 5884.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": 0
+    },
+    {
+      "elapsedMs": 825.199207989499,
+      "gameId": 5692,
+      "scenario0": "solo_WHEAT_3q",
+      "scenario1": "solo_WHEAT_1q",
+      "score0": 0.0,
+      "score1": 6598.0,
+      "seed": 0,
+      "winner": 1
+    },
+    {
+      "elapsedMs": 834.7390840062872,
+      "gameId": 5691,
+      "scenario0": "solo_WHEAT_1q",
+      "scenario1": "solo_WHEAT_3q",
+      "score0": 5884.0,
+      "score1": 0.0,
+      "seed": 0,
+      "winner": 0
+    }
+  ],
+  "remainingGames": 0,
+  "scenarioCount": 76,
+  "seedCount": 1,
+  "startedAt": "2026-08-07T19:17:47Z",
+  "status": "completed",
+  "sweepId": 1,
+  "topScenarios": [
+    {
+      "avgLand": 1.0,
+      "avgMoney": 31959.906666666666,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_COW_COW",
+      "losses": 0,
+      "ties": 0,
+      "wins": 150
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 31591.68666666667,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_COW_SHEEP",
+      "losses": 2,
+      "ties": 0,
+      "wins": 148
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 30489.253333333334,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_SHEEP_SHEEP",
+      "losses": 4,
+      "ties": 0,
+      "wins": 146
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 28570.993333333332,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_SHEEP_SHEEP_SHEEP",
+      "losses": 10,
+      "ties": 0,
+      "wins": 140
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 26465.733333333334,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_COW_GOOSE",
+      "losses": 6,
+      "ties": 0,
+      "wins": 144
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 25545.18,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_SHEEP_GOOSE",
+      "losses": 8,
+      "ties": 0,
+      "wins": 142
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 23978.133333333335,
+      "avgWorkers": 3.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_SHEEP_SHEEP_GOOSE",
+      "losses": 12,
+      "ties": 0,
+      "wins": 138
+    },
+    {
+      "avgLand": 1.0,
+      "avgMoney": 22467.586666666666,
+      "avgWorkers": 2.0,
+      "family": "animal_herd",
+      "games": 150,
+      "label": "herd_COW_COW",
+      "losses": 26,
+      "ties": 0,
+      "wins": 124
+    }
+  ]
+}

@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-08-07T14:16:00.941296-04:00",
+  "generatedAt": "2026-08-07T19:55:26.127421-04:00",
   "mode": "kaggle",
   "hero": {
     "leaderLabel": "Previous",
-    "leaderScore": 347.1,
+    "leaderScore": 362.8,
     "freshestLabel": "Current",
     "freshestSubmittedAt": "2026-08-07T16:34:11.693000",
     "copy": "Previous currently holds the strongest synced public score, while Current is the newest tracked build.",
     "sync": {
-      "startedAt": "2026-08-07 18:15:59",
-      "completedAt": "2026-08-07 18:16:00",
+      "startedAt": "2026-08-07 23:55:15",
+      "completedAt": "2026-08-07 23:55:26",
       "syncedSubmissions": 2,
-      "syncedEpisodes": 4,
-      "downloadedReplays": 0,
+      "syncedEpisodes": 24,
+      "downloadedReplays": 12,
       "downloadedLogs": 0
     }
   },
   "sync": {
-    "startedAt": "2026-08-07 18:15:59",
-    "completedAt": "2026-08-07 18:16:00",
+    "startedAt": "2026-08-07 23:55:15",
+    "completedAt": "2026-08-07 23:55:26",
     "syncedSubmissions": 2,
-    "syncedEpisodes": 4,
-    "downloadedReplays": 0,
+    "syncedEpisodes": 24,
+    "downloadedReplays": 12,
     "downloadedLogs": 0
   },
   "submissions": [
@@ -31,23 +31,23 @@
       "sortOrder": 1,
       "description": "Message",
       "submittedAt": "2026-08-07T16:34:11.693000",
-      "publicScore": 308.3,
+      "publicScore": 348.2,
       "privateScore": null,
       "status": "COMPLETE",
-      "episodes": 6,
-      "wins": 3,
+      "episodes": 12,
+      "wins": 7,
       "ties": 0,
-      "losses": 3,
-      "avgReward": 16695.666666666668,
-      "avgDelta": 7538.0,
-      "latestOpponent": "SACHIN KUMAR",
-      "latestDelta": 25234.0,
-      "latestEpisodeAt": "2026-08-07T17:44:02.154000",
+      "losses": 5,
+      "avgReward": 18960.5,
+      "avgDelta": 11125.5,
+      "latestOpponent": "Natural Stupidity",
+      "latestDelta": -4270.0,
+      "latestEpisodeAt": "2026-08-07T23:51:42.517000",
       "topFarmer": "PLACE COW",
       "topMarket": "BUY_PRODUCT WHEAT 10",
-      "latestFindingTitle": "Punished melon greed",
-      "latestFindingSummary": "Multi-worker pasture opener beat Melon rush by +25,234, with the lead established by day 7.",
-      "replayFindings": 2,
+      "latestFindingTitle": "Opening tempo lost immediately",
+      "latestFindingSummary": "Multi-worker pasture opener lost -4,270 against Melon rush, and the cash race turned negative by day 0.",
+      "replayFindings": 8,
       "metadataFindings": 4
     },
     {
@@ -56,27 +56,127 @@
       "sortOrder": 2,
       "description": "Planner v1: sim+search+opponent model+dual-worker animals",
       "submittedAt": "2026-08-07T14:27:27.040000",
-      "publicScore": 347.1,
+      "publicScore": 362.8,
       "privateScore": null,
       "status": "COMPLETE",
-      "episodes": 6,
-      "wins": 3,
+      "episodes": 12,
+      "wins": 6,
       "ties": 0,
-      "losses": 3,
-      "avgReward": 17872.333333333332,
-      "avgDelta": 1579.6666666666667,
-      "latestOpponent": "bugmaker",
-      "latestDelta": -10155.0,
-      "latestEpisodeAt": "2026-08-07T16:44:06.410000",
+      "losses": 6,
+      "avgReward": 16092.75,
+      "avgDelta": 1653.5833333333333,
+      "latestOpponent": "dimitris_x94",
+      "latestDelta": -8211.0,
+      "latestEpisodeAt": "2026-08-07T23:23:40.741000",
       "topFarmer": "PLACE COW",
       "topMarket": "HIRE",
       "latestFindingTitle": "Tempo loss to melon rush",
-      "latestFindingSummary": "Pasture livestock opener lost -10,155 against Melon rush, and the cash race turned negative by day 10.",
-      "replayFindings": 2,
+      "latestFindingSummary": "Pasture livestock opener lost -8,211 against Melon rush, and the cash race turned negative by day 0.",
+      "replayFindings": 8,
       "metadataFindings": 4
     }
   ],
   "recentMatchups": [
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T23:51:42.517000",
+      "opponent": "Natural Stupidity",
+      "ourReward": 3143.0,
+      "opponentReward": 7413.0,
+      "delta": -4270.0,
+      "result": "loss",
+      "hasReplay": true
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T23:23:40.741000",
+      "opponent": "dimitris_x94",
+      "ourReward": 6769.0,
+      "opponentReward": 14980.0,
+      "delta": -8211.0,
+      "result": "loss",
+      "hasReplay": true
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T22:39:13.333000",
+      "opponent": "Disleve Kanku",
+      "ourReward": 21257.0,
+      "opponentReward": 27913.0,
+      "delta": -6656.0,
+      "result": "loss",
+      "hasReplay": true
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T22:15:15.418000",
+      "opponent": "pk210495",
+      "ourReward": 175.0,
+      "opponentReward": 7747.0,
+      "delta": -7572.0,
+      "result": "loss",
+      "hasReplay": true
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T22:07:13.690000",
+      "opponent": "RMS Danaraj",
+      "ourReward": 34710.0,
+      "opponentReward": 14914.0,
+      "delta": 19796.0,
+      "result": "win",
+      "hasReplay": true
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T21:51:15.101000",
+      "opponent": "Abiram Bharathi S.A",
+      "ourReward": 21656.0,
+      "opponentReward": 6894.0,
+      "delta": 14762.0,
+      "result": "win",
+      "hasReplay": true
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T21:43:14.659000",
+      "opponent": "Shivam_2212",
+      "ourReward": 38439.0,
+      "opponentReward": 3000.0,
+      "delta": 35439.0,
+      "result": "win",
+      "hasReplay": true
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T21:15:12.957000",
+      "opponent": "Bretokce 3amich",
+      "ourReward": 27948.0,
+      "opponentReward": 3000.0,
+      "delta": 24948.0,
+      "result": "win",
+      "hasReplay": true
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T20:04:50.394000",
+      "opponent": "PxlPau",
+      "ourReward": 20132.0,
+      "opponentReward": 13875.0,
+      "delta": 6257.0,
+      "result": "win",
+      "hasReplay": true
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T19:56:49.463000",
+      "opponent": "Dr.Abdulbaset Musleh",
+      "ourReward": 22937.0,
+      "opponentReward": 3000.0,
+      "delta": 19937.0,
+      "result": "win",
+      "hasReplay": true
+    },
     {
       "label": "Current",
       "createdAt": "2026-08-07T17:44:02.154000",
@@ -165,7 +265,7 @@
       "opponentReward": 43274.0,
       "delta": -21764.0,
       "result": "loss",
-      "hasReplay": false
+      "hasReplay": true
     },
     {
       "label": "Previous",
@@ -175,27 +275,7 @@
       "opponentReward": 3000.0,
       "delta": 19426.0,
       "result": "win",
-      "hasReplay": false
-    },
-    {
-      "label": "Previous",
-      "createdAt": "2026-08-07T14:59:59.719000",
-      "opponent": "L\u00e9andre ELISHA",
-      "ourReward": 8481.0,
-      "opponentReward": 9351.0,
-      "delta": -870.0,
-      "result": "loss",
-      "hasReplay": false
-    },
-    {
-      "label": "Previous",
-      "createdAt": "2026-08-07T14:56:00.540000",
-      "opponent": "maco-macoo",
-      "ourReward": 16287.0,
-      "opponentReward": 3399.0,
-      "delta": 12888.0,
-      "result": "win",
-      "hasReplay": false
+      "hasReplay": true
     }
   ],
   "submissionIntel": [
@@ -203,268 +283,268 @@
       "submissionId": 55329257,
       "label": "Current",
       "description": "Message",
-      "findingsCount": 6,
-      "replayFindings": 2,
+      "findingsCount": 12,
+      "replayFindings": 8,
       "metadataFindings": 4,
-      "latestFindingTitle": "Punished melon greed",
-      "latestFindingSummary": "Multi-worker pasture opener beat Melon rush by +25,234, with the lead established by day 7.",
+      "latestFindingTitle": "Opening tempo lost immediately",
+      "latestFindingSummary": "Multi-worker pasture opener lost -4,270 against Melon rush, and the cash race turned negative by day 0.",
       "dailyGap": [
         {
           "day": 0,
-          "gap": -2709.0
+          "gap": -446.0
         },
         {
           "day": 1,
-          "gap": -2713.0
+          "gap": -489.0
         },
         {
           "day": 2,
-          "gap": -2318.0
+          "gap": -125.0
         },
         {
           "day": 3,
-          "gap": -2246.0
+          "gap": -83.0
         },
         {
           "day": 4,
-          "gap": -1858.0
+          "gap": 107.0
         },
         {
           "day": 5,
-          "gap": -1810.0
+          "gap": -1047.0
         },
         {
           "day": 6,
-          "gap": -1428.0
+          "gap": -1322.0
         },
         {
           "day": 7,
-          "gap": 1241.0
+          "gap": -1135.0
         },
         {
           "day": 8,
-          "gap": 1257.0
+          "gap": -1506.0
         },
         {
           "day": 9,
-          "gap": 3710.0
+          "gap": -1874.0
         },
         {
           "day": 10,
-          "gap": 5294.0
+          "gap": -10478.0
         },
         {
           "day": 11,
-          "gap": 6577.0
+          "gap": -5421.0
         },
         {
           "day": 12,
-          "gap": 6940.0
+          "gap": -2982.0
         },
         {
           "day": 13,
-          "gap": 9330.0
+          "gap": -2882.0
         },
         {
           "day": 14,
-          "gap": 9686.0
+          "gap": -3513.0
         },
         {
           "day": 15,
-          "gap": 10451.0
+          "gap": -4084.0
         },
         {
           "day": 16,
-          "gap": 12301.0
+          "gap": -5622.0
         },
         {
           "day": 17,
-          "gap": 13413.0
+          "gap": -7157.0
         },
         {
           "day": 18,
-          "gap": 13337.0
+          "gap": -4459.0
         },
         {
           "day": 19,
-          "gap": 15811.0
+          "gap": -5706.0
         },
         {
           "day": 20,
-          "gap": 15718.0
+          "gap": -1526.0
         },
         {
           "day": 21,
-          "gap": 16717.0
+          "gap": -1138.0
         },
         {
           "day": 22,
-          "gap": 18573.0
+          "gap": -1002.0
         },
         {
           "day": 23,
-          "gap": 19064.0
+          "gap": -931.0
         },
         {
           "day": 24,
-          "gap": 19388.0
+          "gap": -1754.0
         },
         {
           "day": 25,
-          "gap": 21617.0
+          "gap": -1447.0
         },
         {
           "day": 26,
-          "gap": 21935.0
+          "gap": -1474.0
         },
         {
           "day": 27,
-          "gap": 22763.0
+          "gap": -1358.0
         },
         {
           "day": 28,
-          "gap": 24464.0
+          "gap": -1373.0
         },
         {
           "day": 29,
-          "gap": 25234.0
+          "gap": -4270.0
         }
       ],
       "ourOpeningStyle": "Multi-worker pasture opener",
       "opponentOpeningStyle": "Melon rush",
       "findingStatus": "replay_backed",
-      "recurringThreat": "Goose + crop opener",
+      "recurringThreat": "Melon rush",
       "recurringStrength": "Multi-worker pasture opener"
     },
     {
       "submissionId": 55326948,
       "label": "Previous",
       "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "findingsCount": 6,
-      "replayFindings": 2,
+      "findingsCount": 12,
+      "replayFindings": 8,
       "metadataFindings": 4,
       "latestFindingTitle": "Tempo loss to melon rush",
-      "latestFindingSummary": "Pasture livestock opener lost -10,155 against Melon rush, and the cash race turned negative by day 10.",
+      "latestFindingSummary": "Pasture livestock opener lost -8,211 against Melon rush, and the cash race turned negative by day 0.",
       "dailyGap": [
         {
           "day": 0,
-          "gap": 1497.0
+          "gap": -825.0
         },
         {
           "day": 1,
-          "gap": 1498.0
+          "gap": -826.0
         },
         {
           "day": 2,
-          "gap": 1699.0
+          "gap": -627.0
         },
         {
           "day": 3,
-          "gap": 1899.0
+          "gap": -429.0
         },
         {
           "day": 4,
-          "gap": 2098.0
+          "gap": -232.0
         },
         {
           "day": 5,
-          "gap": 1977.0
+          "gap": -2353.0
         },
         {
           "day": 6,
-          "gap": 2174.0
+          "gap": -2354.0
         },
         {
           "day": 7,
-          "gap": 3701.0
+          "gap": -2355.0
         },
         {
           "day": 8,
-          "gap": 3897.0
+          "gap": -2356.0
         },
         {
           "day": 9,
-          "gap": 5426.0
+          "gap": -2357.0
         },
         {
           "day": 10,
-          "gap": -1125.0
+          "gap": -2357.0
         },
         {
           "day": 11,
-          "gap": -7386.0
+          "gap": -2357.0
         },
         {
           "day": 12,
-          "gap": -3223.0
+          "gap": -2357.0
         },
         {
           "day": 13,
-          "gap": -1400.0
+          "gap": -13641.0
         },
         {
           "day": 14,
-          "gap": -1209.0
+          "gap": -13641.0
         },
         {
           "day": 15,
-          "gap": -670.0
+          "gap": -13641.0
         },
         {
           "day": 16,
-          "gap": 527.0
+          "gap": -13641.0
         },
         {
           "day": 17,
-          "gap": 1511.0
+          "gap": -13641.0
         },
         {
           "day": 18,
-          "gap": 1859.0
+          "gap": -7956.0
         },
         {
           "day": 19,
-          "gap": 3833.0
+          "gap": -6795.0
         },
         {
           "day": 20,
-          "gap": -3650.0
+          "gap": -6875.0
         },
         {
           "day": 21,
-          "gap": -8694.0
+          "gap": -6875.0
         },
         {
           "day": 22,
-          "gap": -10243.0
+          "gap": -6875.0
         },
         {
           "day": 23,
-          "gap": -12576.0
+          "gap": -6875.0
         },
         {
           "day": 24,
-          "gap": -13426.0
+          "gap": -6875.0
         },
         {
           "day": 25,
-          "gap": -12119.0
+          "gap": -8211.0
         },
         {
           "day": 26,
-          "gap": -12721.0
+          "gap": -8211.0
         },
         {
           "day": 27,
-          "gap": -11774.0
+          "gap": -8211.0
         },
         {
           "day": 28,
-          "gap": -11127.0
+          "gap": -8211.0
         },
         {
           "day": 29,
-          "gap": -10155.0
+          "gap": -8211.0
         }
       ],
       "ourOpeningStyle": "Pasture livestock opener",
@@ -475,6 +555,146 @@
     }
   ],
   "findingsLedger": [
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T23:51:42.517000",
+      "opponent": "Natural Stupidity",
+      "result": "loss",
+      "delta": -4270.0,
+      "title": "Opening tempo lost immediately",
+      "summary": "Multi-worker pasture opener lost -4,270 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Melon rush",
+      "biggestSwingDay": 10,
+      "biggestSwingValue": -8604.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T23:23:40.741000",
+      "opponent": "dimitris_x94",
+      "result": "loss",
+      "delta": -8211.0,
+      "title": "Tempo loss to melon rush",
+      "summary": "Pasture livestock opener lost -8,211 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Melon rush",
+      "biggestSwingDay": 13,
+      "biggestSwingValue": -11284.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T22:39:13.333000",
+      "opponent": "Disleve Kanku",
+      "result": "loss",
+      "delta": -6656.0,
+      "title": "Tempo loss to melon rush",
+      "summary": "Pasture livestock opener lost -6,656 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Melon rush",
+      "biggestSwingDay": 17,
+      "biggestSwingValue": -5782.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T22:15:15.418000",
+      "opponent": "pk210495",
+      "result": "loss",
+      "delta": -7572.0,
+      "title": "Opening tempo lost immediately",
+      "summary": "Multi-worker pasture opener lost -7,572 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Melon rush",
+      "biggestSwingDay": 11,
+      "biggestSwingValue": -6532.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T22:07:13.690000",
+      "opponent": "RMS Danaraj",
+      "result": "win",
+      "delta": 19796.0,
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Pasture livestock opener by +19,796, with the lead established by day 2.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Pasture livestock opener",
+      "biggestSwingDay": 25,
+      "biggestSwingValue": 3854.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T21:51:15.101000",
+      "opponent": "Abiram Bharathi S.A",
+      "result": "win",
+      "delta": 14762.0,
+      "title": "Winning line held",
+      "summary": "Pasture livestock opener beat Wheat crop opener by +14,762, with the lead established by day 1.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Wheat crop opener",
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 1754.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T21:43:14.659000",
+      "opponent": "Shivam_2212",
+      "result": "win",
+      "delta": 35439.0,
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +35,439, with the lead established by day 7.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 3714.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T21:15:12.957000",
+      "opponent": "Bretokce 3amich",
+      "result": "win",
+      "delta": 24948.0,
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +24,948, with the lead established by day 9.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "biggestSwingDay": 9,
+      "biggestSwingValue": 2778.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T20:04:50.394000",
+      "opponent": "PxlPau",
+      "result": "win",
+      "delta": 6257.0,
+      "title": "Winning line held",
+      "summary": "Pasture livestock opener beat Goose + crop opener by +6,257, with the lead established by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Goose + crop opener",
+      "biggestSwingDay": 23,
+      "biggestSwingValue": -2047.0,
+      "findingStatus": "replay_backed"
+    },
+    {
+      "label": "Current",
+      "createdAt": "2026-08-07T19:56:49.463000",
+      "opponent": "Dr.Abdulbaset Musleh",
+      "result": "win",
+      "delta": 19937.0,
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +19,937, with the lead established by day 9.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 2829.0,
+      "findingStatus": "replay_backed"
+    },
     {
       "label": "Current",
       "createdAt": "2026-08-07T17:44:02.154000",
@@ -593,13 +813,13 @@
       "opponent": "Vladislav Yushkevich",
       "result": "loss",
       "delta": -21764.0,
-      "title": "Replay pending: Loss captured",
-      "summary": "Outcome metadata is stored (21,510 vs 43,274, -21,764), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "findingStatus": "metadata_only"
+      "title": "Tempo loss to melon rush",
+      "summary": "Pasture livestock opener lost -21,764 against Melon rush, and the cash race turned negative by day 13.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Melon rush",
+      "biggestSwingDay": 13,
+      "biggestSwingValue": -19180.0,
+      "findingStatus": "replay_backed"
     },
     {
       "label": "Previous",
@@ -607,13 +827,13 @@
       "opponent": "Bhuvaneshwari Rebba",
       "result": "win",
       "delta": 19426.0,
-      "title": "Replay pending: Win captured",
-      "summary": "Outcome metadata is stored (22,426 vs 3,000, +19,426), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "findingStatus": "metadata_only"
+      "title": "Winning line held",
+      "summary": "Pasture livestock opener beat Mixed opener by +19,426, with the lead established by day 7.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 1934.0,
+      "findingStatus": "replay_backed"
     },
     {
       "label": "Previous",
@@ -642,9 +862,1568 @@
       "biggestSwingDay": null,
       "biggestSwingValue": null,
       "findingStatus": "metadata_only"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T14:52:00.044000",
+      "opponent": "Julieta Rubis",
+      "result": "loss",
+      "delta": -8797.0,
+      "title": "Replay pending: Loss captured",
+      "summary": "Outcome metadata is stored (5 vs 8,802, -8,797), but a replay-backed breakdown has not been synced yet.",
+      "ourOpeningStyle": null,
+      "opponentOpeningStyle": null,
+      "biggestSwingDay": null,
+      "biggestSwingValue": null,
+      "findingStatus": "metadata_only"
+    },
+    {
+      "label": "Previous",
+      "createdAt": "2026-08-07T14:47:59.426000",
+      "opponent": "John william Vicente \ud83c\udde7\ud83c\uddf7",
+      "result": "win",
+      "delta": 13010.0,
+      "title": "Replay pending: Win captured",
+      "summary": "Outcome metadata is stored (16,060 vs 3,050, +13,010), but a replay-backed breakdown has not been synced yet.",
+      "ourOpeningStyle": null,
+      "opponentOpeningStyle": null,
+      "biggestSwingDay": null,
+      "biggestSwingValue": null,
+      "findingStatus": "metadata_only"
     }
   ],
   "filmNotes": [
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "Natural Stupidity",
+      "createdAt": "2026-08-07T23:51:42.517000",
+      "delta": -4270.0,
+      "result": "loss",
+      "findingStatus": "replay_backed",
+      "title": "Opening tempo lost immediately",
+      "summary": "Multi-worker pasture opener lost -4,270 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Melon rush",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "BUILD_COOP",
+        "HIRE",
+        "+3 more",
+        "PICKUP GOOSE 1"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -446.0
+        },
+        {
+          "day": 1,
+          "gap": -489.0
+        },
+        {
+          "day": 2,
+          "gap": -125.0
+        },
+        {
+          "day": 3,
+          "gap": -83.0
+        },
+        {
+          "day": 4,
+          "gap": 107.0
+        },
+        {
+          "day": 5,
+          "gap": -1047.0
+        },
+        {
+          "day": 6,
+          "gap": -1322.0
+        },
+        {
+          "day": 7,
+          "gap": -1135.0
+        },
+        {
+          "day": 8,
+          "gap": -1506.0
+        },
+        {
+          "day": 9,
+          "gap": -1874.0
+        },
+        {
+          "day": 10,
+          "gap": -10478.0
+        },
+        {
+          "day": 11,
+          "gap": -5421.0
+        },
+        {
+          "day": 12,
+          "gap": -2982.0
+        },
+        {
+          "day": 13,
+          "gap": -2882.0
+        },
+        {
+          "day": 14,
+          "gap": -3513.0
+        },
+        {
+          "day": 15,
+          "gap": -4084.0
+        },
+        {
+          "day": 16,
+          "gap": -5622.0
+        },
+        {
+          "day": 17,
+          "gap": -7157.0
+        },
+        {
+          "day": 18,
+          "gap": -4459.0
+        },
+        {
+          "day": 19,
+          "gap": -5706.0
+        },
+        {
+          "day": 20,
+          "gap": -1526.0
+        },
+        {
+          "day": 21,
+          "gap": -1138.0
+        },
+        {
+          "day": 22,
+          "gap": -1002.0
+        },
+        {
+          "day": 23,
+          "gap": -931.0
+        },
+        {
+          "day": 24,
+          "gap": -1754.0
+        },
+        {
+          "day": 25,
+          "gap": -1447.0
+        },
+        {
+          "day": 26,
+          "gap": -1474.0
+        },
+        {
+          "day": 27,
+          "gap": -1358.0
+        },
+        {
+          "day": 28,
+          "gap": -1373.0
+        },
+        {
+          "day": 29,
+          "gap": -4270.0
+        }
+      ],
+      "peakGap": 107.0,
+      "troughGap": -10478.0,
+      "biggestSwingDay": 10,
+      "biggestSwingValue": -8604.0,
+      "lessons": [
+        "We were already trailing in cash by day 0, so the opening never established tempo.",
+        "This replay lines up with a melon payout spike, which means we did not punish a greedy crop line early enough."
+      ]
+    },
+    {
+      "label": "Previous",
+      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
+      "opponent": "dimitris_x94",
+      "createdAt": "2026-08-07T23:23:40.741000",
+      "delta": -8211.0,
+      "result": "loss",
+      "findingStatus": "replay_backed",
+      "title": "Tempo loss to melon rush",
+      "summary": "Pasture livestock opener lost -8,211 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Melon rush",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "NORTH",
+        "BUY_SEED MELON 8",
+        "PLANT MELON",
+        "WATER"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -825.0
+        },
+        {
+          "day": 1,
+          "gap": -826.0
+        },
+        {
+          "day": 2,
+          "gap": -627.0
+        },
+        {
+          "day": 3,
+          "gap": -429.0
+        },
+        {
+          "day": 4,
+          "gap": -232.0
+        },
+        {
+          "day": 5,
+          "gap": -2353.0
+        },
+        {
+          "day": 6,
+          "gap": -2354.0
+        },
+        {
+          "day": 7,
+          "gap": -2355.0
+        },
+        {
+          "day": 8,
+          "gap": -2356.0
+        },
+        {
+          "day": 9,
+          "gap": -2357.0
+        },
+        {
+          "day": 10,
+          "gap": -2357.0
+        },
+        {
+          "day": 11,
+          "gap": -2357.0
+        },
+        {
+          "day": 12,
+          "gap": -2357.0
+        },
+        {
+          "day": 13,
+          "gap": -13641.0
+        },
+        {
+          "day": 14,
+          "gap": -13641.0
+        },
+        {
+          "day": 15,
+          "gap": -13641.0
+        },
+        {
+          "day": 16,
+          "gap": -13641.0
+        },
+        {
+          "day": 17,
+          "gap": -13641.0
+        },
+        {
+          "day": 18,
+          "gap": -7956.0
+        },
+        {
+          "day": 19,
+          "gap": -6795.0
+        },
+        {
+          "day": 20,
+          "gap": -6875.0
+        },
+        {
+          "day": 21,
+          "gap": -6875.0
+        },
+        {
+          "day": 22,
+          "gap": -6875.0
+        },
+        {
+          "day": 23,
+          "gap": -6875.0
+        },
+        {
+          "day": 24,
+          "gap": -6875.0
+        },
+        {
+          "day": 25,
+          "gap": -8211.0
+        },
+        {
+          "day": 26,
+          "gap": -8211.0
+        },
+        {
+          "day": 27,
+          "gap": -8211.0
+        },
+        {
+          "day": 28,
+          "gap": -8211.0
+        },
+        {
+          "day": 29,
+          "gap": -8211.0
+        }
+      ],
+      "peakGap": -232.0,
+      "troughGap": -13641.0,
+      "biggestSwingDay": 13,
+      "biggestSwingValue": -11284.0,
+      "lessons": [
+        "We invested in livestock infrastructure before first income while the opponent started a faster cash engine.",
+        "We were already trailing in cash by day 0, so the opening never established tempo.",
+        "This replay lines up with a melon payout spike, which means we did not punish a greedy crop line early enough."
+      ]
+    },
+    {
+      "label": "Previous",
+      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
+      "opponent": "Disleve Kanku",
+      "createdAt": "2026-08-07T22:39:13.333000",
+      "delta": -6656.0,
+      "result": "loss",
+      "findingStatus": "replay_backed",
+      "title": "Tempo loss to melon rush",
+      "summary": "Pasture livestock opener lost -6,656 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Melon rush",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "HIRE",
+        "+7 more",
+        "NORTH",
+        "PLANT MELON"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -1083.0
+        },
+        {
+          "day": 1,
+          "gap": -872.0
+        },
+        {
+          "day": 2,
+          "gap": -401.0
+        },
+        {
+          "day": 3,
+          "gap": 69.0
+        },
+        {
+          "day": 4,
+          "gap": 538.0
+        },
+        {
+          "day": 5,
+          "gap": 441.0
+        },
+        {
+          "day": 6,
+          "gap": 424.0
+        },
+        {
+          "day": 7,
+          "gap": 1823.0
+        },
+        {
+          "day": 8,
+          "gap": 1886.0
+        },
+        {
+          "day": 9,
+          "gap": 3162.0
+        },
+        {
+          "day": 10,
+          "gap": 3635.0
+        },
+        {
+          "day": 11,
+          "gap": 3973.0
+        },
+        {
+          "day": 12,
+          "gap": 3734.0
+        },
+        {
+          "day": 13,
+          "gap": -1239.0
+        },
+        {
+          "day": 14,
+          "gap": -1181.0
+        },
+        {
+          "day": 15,
+          "gap": -880.0
+        },
+        {
+          "day": 16,
+          "gap": -61.0
+        },
+        {
+          "day": 17,
+          "gap": -5843.0
+        },
+        {
+          "day": 18,
+          "gap": -5781.0
+        },
+        {
+          "day": 19,
+          "gap": -4551.0
+        },
+        {
+          "day": 20,
+          "gap": -5017.0
+        },
+        {
+          "day": 21,
+          "gap": -4332.0
+        },
+        {
+          "day": 22,
+          "gap": -3487.0
+        },
+        {
+          "day": 23,
+          "gap": -2519.0
+        },
+        {
+          "day": 24,
+          "gap": -2790.0
+        },
+        {
+          "day": 25,
+          "gap": -1264.0
+        },
+        {
+          "day": 26,
+          "gap": -1598.0
+        },
+        {
+          "day": 27,
+          "gap": -690.0
+        },
+        {
+          "day": 28,
+          "gap": -5997.0
+        },
+        {
+          "day": 29,
+          "gap": -6656.0
+        }
+      ],
+      "peakGap": 3973.0,
+      "troughGap": -6656.0,
+      "biggestSwingDay": 17,
+      "biggestSwingValue": -5782.0,
+      "lessons": [
+        "We invested in livestock infrastructure before first income while the opponent started a faster cash engine.",
+        "We were already trailing in cash by day 0, so the opening never established tempo.",
+        "This replay lines up with a melon payout spike, which means we did not punish a greedy crop line early enough."
+      ]
+    },
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "pk210495",
+      "createdAt": "2026-08-07T22:15:15.418000",
+      "delta": -7572.0,
+      "result": "loss",
+      "findingStatus": "replay_backed",
+      "title": "Opening tempo lost immediately",
+      "summary": "Multi-worker pasture opener lost -7,572 against Melon rush, and the cash race turned negative by day 0.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Melon rush",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "WEST",
+        "BUY_LAND",
+        "BUY_SEED WHEAT 10",
+        "BUY_SEED MELON 4"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -642.0
+        },
+        {
+          "day": 1,
+          "gap": -480.0
+        },
+        {
+          "day": 2,
+          "gap": 131.0
+        },
+        {
+          "day": 3,
+          "gap": -43.0
+        },
+        {
+          "day": 4,
+          "gap": 521.0
+        },
+        {
+          "day": 5,
+          "gap": 1029.0
+        },
+        {
+          "day": 6,
+          "gap": 1245.0
+        },
+        {
+          "day": 7,
+          "gap": -565.0
+        },
+        {
+          "day": 8,
+          "gap": 680.0
+        },
+        {
+          "day": 9,
+          "gap": 2313.0
+        },
+        {
+          "day": 10,
+          "gap": -120.0
+        },
+        {
+          "day": 11,
+          "gap": -6652.0
+        },
+        {
+          "day": 12,
+          "gap": -1789.0
+        },
+        {
+          "day": 13,
+          "gap": -3507.0
+        },
+        {
+          "day": 14,
+          "gap": -280.0
+        },
+        {
+          "day": 15,
+          "gap": -437.0
+        },
+        {
+          "day": 16,
+          "gap": 35.0
+        },
+        {
+          "day": 17,
+          "gap": -197.0
+        },
+        {
+          "day": 18,
+          "gap": -775.0
+        },
+        {
+          "day": 19,
+          "gap": -1356.0
+        },
+        {
+          "day": 20,
+          "gap": -255.0
+        },
+        {
+          "day": 21,
+          "gap": -3206.0
+        },
+        {
+          "day": 22,
+          "gap": -3271.0
+        },
+        {
+          "day": 23,
+          "gap": -2443.0
+        },
+        {
+          "day": 24,
+          "gap": -3520.0
+        },
+        {
+          "day": 25,
+          "gap": -5042.0
+        },
+        {
+          "day": 26,
+          "gap": -5907.0
+        },
+        {
+          "day": 27,
+          "gap": -6058.0
+        },
+        {
+          "day": 28,
+          "gap": -7068.0
+        },
+        {
+          "day": 29,
+          "gap": -7572.0
+        }
+      ],
+      "peakGap": 2313.0,
+      "troughGap": -7572.0,
+      "biggestSwingDay": 11,
+      "biggestSwingValue": -6532.0,
+      "lessons": [
+        "We were already trailing in cash by day 0, so the opening never established tempo.",
+        "This replay lines up with a melon payout spike, which means we did not punish a greedy crop line early enough."
+      ]
+    },
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "RMS Danaraj",
+      "createdAt": "2026-08-07T22:07:13.690000",
+      "delta": 19796.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Pasture livestock opener by +19,796, with the lead established by day 2.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Pasture livestock opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "BUY_PRODUCT WHEAT 4",
+        "+3 more"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -353.0
+        },
+        {
+          "day": 1,
+          "gap": -256.0
+        },
+        {
+          "day": 2,
+          "gap": 6.0
+        },
+        {
+          "day": 3,
+          "gap": 140.0
+        },
+        {
+          "day": 4,
+          "gap": 430.0
+        },
+        {
+          "day": 5,
+          "gap": 731.0
+        },
+        {
+          "day": 6,
+          "gap": 877.0
+        },
+        {
+          "day": 7,
+          "gap": 3092.0
+        },
+        {
+          "day": 8,
+          "gap": 3152.0
+        },
+        {
+          "day": 9,
+          "gap": 5491.0
+        },
+        {
+          "day": 10,
+          "gap": 7486.0
+        },
+        {
+          "day": 11,
+          "gap": 8368.0
+        },
+        {
+          "day": 12,
+          "gap": 7872.0
+        },
+        {
+          "day": 13,
+          "gap": 8816.0
+        },
+        {
+          "day": 14,
+          "gap": 8266.0
+        },
+        {
+          "day": 15,
+          "gap": 9108.0
+        },
+        {
+          "day": 16,
+          "gap": 10585.0
+        },
+        {
+          "day": 17,
+          "gap": 11085.0
+        },
+        {
+          "day": 18,
+          "gap": 10288.0
+        },
+        {
+          "day": 19,
+          "gap": 10798.0
+        },
+        {
+          "day": 20,
+          "gap": 11209.0
+        },
+        {
+          "day": 21,
+          "gap": 11449.0
+        },
+        {
+          "day": 22,
+          "gap": 13500.0
+        },
+        {
+          "day": 23,
+          "gap": 13635.0
+        },
+        {
+          "day": 24,
+          "gap": 14093.0
+        },
+        {
+          "day": 25,
+          "gap": 17947.0
+        },
+        {
+          "day": 26,
+          "gap": 17926.0
+        },
+        {
+          "day": 27,
+          "gap": 19968.0
+        },
+        {
+          "day": 28,
+          "gap": 19433.0
+        },
+        {
+          "day": 29,
+          "gap": 19796.0
+        }
+      ],
+      "peakGap": 19968.0,
+      "troughGap": -353.0,
+      "biggestSwingDay": 25,
+      "biggestSwingValue": 3854.0,
+      "lessons": [
+        "Replay captured, but no strong recurring lesson stood out from this game yet."
+      ]
+    },
+    {
+      "label": "Previous",
+      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
+      "opponent": "Abiram Bharathi S.A",
+      "createdAt": "2026-08-07T21:51:15.101000",
+      "delta": 14762.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Pasture livestock opener beat Wheat crop opener by +14,762, with the lead established by day 1.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Wheat crop opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "HIRE",
+        "+3 more",
+        "PLANT WHEAT",
+        "BUY_SEED WHEAT 5"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -1068.0
+        },
+        {
+          "day": 1,
+          "gap": 183.0
+        },
+        {
+          "day": 2,
+          "gap": 706.0
+        },
+        {
+          "day": 3,
+          "gap": 1092.0
+        },
+        {
+          "day": 4,
+          "gap": 1822.0
+        },
+        {
+          "day": 5,
+          "gap": 1793.0
+        },
+        {
+          "day": 6,
+          "gap": 1944.0
+        },
+        {
+          "day": 7,
+          "gap": 3462.0
+        },
+        {
+          "day": 8,
+          "gap": 3663.0
+        },
+        {
+          "day": 9,
+          "gap": 4946.0
+        },
+        {
+          "day": 10,
+          "gap": 5736.0
+        },
+        {
+          "day": 11,
+          "gap": 6499.0
+        },
+        {
+          "day": 12,
+          "gap": 6644.0
+        },
+        {
+          "day": 13,
+          "gap": 8344.0
+        },
+        {
+          "day": 14,
+          "gap": 8529.0
+        },
+        {
+          "day": 15,
+          "gap": 9020.0
+        },
+        {
+          "day": 16,
+          "gap": 10082.0
+        },
+        {
+          "day": 17,
+          "gap": 10951.0
+        },
+        {
+          "day": 18,
+          "gap": 10902.0
+        },
+        {
+          "day": 19,
+          "gap": 12656.0
+        },
+        {
+          "day": 20,
+          "gap": 12362.0
+        },
+        {
+          "day": 21,
+          "gap": 13715.0
+        },
+        {
+          "day": 22,
+          "gap": 12747.0
+        },
+        {
+          "day": 23,
+          "gap": 13921.0
+        },
+        {
+          "day": 24,
+          "gap": 13926.0
+        },
+        {
+          "day": 25,
+          "gap": 14666.0
+        },
+        {
+          "day": 26,
+          "gap": 14901.0
+        },
+        {
+          "day": 27,
+          "gap": 15375.0
+        },
+        {
+          "day": 28,
+          "gap": 14393.0
+        },
+        {
+          "day": 29,
+          "gap": 14762.0
+        }
+      ],
+      "peakGap": 15375.0,
+      "troughGap": -1068.0,
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 1754.0,
+      "lessons": [
+        "We grabbed the lead by day 1 and kept the opponent on the back foot."
+      ]
+    },
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "Shivam_2212",
+      "createdAt": "2026-08-07T21:43:14.659000",
+      "delta": 35439.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +35,439, with the lead established by day 7.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -2979.0
+        },
+        {
+          "day": 1,
+          "gap": -2983.0
+        },
+        {
+          "day": 2,
+          "gap": -2588.0
+        },
+        {
+          "day": 3,
+          "gap": -2516.0
+        },
+        {
+          "day": 4,
+          "gap": -2128.0
+        },
+        {
+          "day": 5,
+          "gap": -2073.0
+        },
+        {
+          "day": 6,
+          "gap": -1691.0
+        },
+        {
+          "day": 7,
+          "gap": 978.0
+        },
+        {
+          "day": 8,
+          "gap": 1012.0
+        },
+        {
+          "day": 9,
+          "gap": 3959.0
+        },
+        {
+          "day": 10,
+          "gap": 5556.0
+        },
+        {
+          "day": 11,
+          "gap": 7230.0
+        },
+        {
+          "day": 12,
+          "gap": 7593.0
+        },
+        {
+          "day": 13,
+          "gap": 10487.0
+        },
+        {
+          "day": 14,
+          "gap": 10843.0
+        },
+        {
+          "day": 15,
+          "gap": 12218.0
+        },
+        {
+          "day": 16,
+          "gap": 14169.0
+        },
+        {
+          "day": 17,
+          "gap": 15993.0
+        },
+        {
+          "day": 18,
+          "gap": 15917.0
+        },
+        {
+          "day": 19,
+          "gap": 19631.0
+        },
+        {
+          "day": 20,
+          "gap": 19528.0
+        },
+        {
+          "day": 21,
+          "gap": 21475.0
+        },
+        {
+          "day": 22,
+          "gap": 23700.0
+        },
+        {
+          "day": 23,
+          "gap": 25244.0
+        },
+        {
+          "day": 24,
+          "gap": 25568.0
+        },
+        {
+          "day": 25,
+          "gap": 29090.0
+        },
+        {
+          "day": 26,
+          "gap": 29408.0
+        },
+        {
+          "day": 27,
+          "gap": 31512.0
+        },
+        {
+          "day": 28,
+          "gap": 33292.0
+        },
+        {
+          "day": 29,
+          "gap": 35439.0
+        }
+      ],
+      "peakGap": 35439.0,
+      "troughGap": -2983.0,
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 3714.0,
+      "lessons": [
+        "Replay captured, but no strong recurring lesson stood out from this game yet."
+      ]
+    },
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "Bretokce 3amich",
+      "createdAt": "2026-08-07T21:15:12.957000",
+      "delta": 24948.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +24,948, with the lead established by day 9.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -2979.0
+        },
+        {
+          "day": 1,
+          "gap": -2983.0
+        },
+        {
+          "day": 2,
+          "gap": -2588.0
+        },
+        {
+          "day": 3,
+          "gap": -2516.0
+        },
+        {
+          "day": 4,
+          "gap": -2128.0
+        },
+        {
+          "day": 5,
+          "gap": -1743.0
+        },
+        {
+          "day": 6,
+          "gap": -1457.0
+        },
+        {
+          "day": 7,
+          "gap": -827.0
+        },
+        {
+          "day": 8,
+          "gap": -882.0
+        },
+        {
+          "day": 9,
+          "gap": 1896.0
+        },
+        {
+          "day": 10,
+          "gap": 3118.0
+        },
+        {
+          "day": 11,
+          "gap": 4420.0
+        },
+        {
+          "day": 12,
+          "gap": 4785.0
+        },
+        {
+          "day": 13,
+          "gap": 7003.0
+        },
+        {
+          "day": 14,
+          "gap": 7362.0
+        },
+        {
+          "day": 15,
+          "gap": 9192.0
+        },
+        {
+          "day": 16,
+          "gap": 9368.0
+        },
+        {
+          "day": 17,
+          "gap": 10622.0
+        },
+        {
+          "day": 18,
+          "gap": 10797.0
+        },
+        {
+          "day": 19,
+          "gap": 12728.0
+        },
+        {
+          "day": 20,
+          "gap": 12578.0
+        },
+        {
+          "day": 21,
+          "gap": 14586.0
+        },
+        {
+          "day": 22,
+          "gap": 14842.0
+        },
+        {
+          "day": 23,
+          "gap": 16488.0
+        },
+        {
+          "day": 24,
+          "gap": 18187.0
+        },
+        {
+          "day": 25,
+          "gap": 20327.0
+        },
+        {
+          "day": 26,
+          "gap": 20494.0
+        },
+        {
+          "day": 27,
+          "gap": 22610.0
+        },
+        {
+          "day": 28,
+          "gap": 22775.0
+        },
+        {
+          "day": 29,
+          "gap": 24948.0
+        }
+      ],
+      "peakGap": 24948.0,
+      "troughGap": -2983.0,
+      "biggestSwingDay": 9,
+      "biggestSwingValue": 2778.0,
+      "lessons": [
+        "Replay captured, but no strong recurring lesson stood out from this game yet."
+      ]
+    },
+    {
+      "label": "Previous",
+      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
+      "opponent": "PxlPau",
+      "createdAt": "2026-08-07T20:04:50.394000",
+      "delta": 6257.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Pasture livestock opener beat Goose + crop opener by +6,257, with the lead established by day 0.",
+      "ourOpeningStyle": "Pasture livestock opener",
+      "opponentOpeningStyle": "Goose + crop opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [
+        "BUILD_COOP",
+        "HIRE",
+        "BUY_LAND",
+        "BUY_SEED WHEAT 6"
+      ],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": 1085.0
+        },
+        {
+          "day": 1,
+          "gap": 1318.0
+        },
+        {
+          "day": 2,
+          "gap": 1519.0
+        },
+        {
+          "day": 3,
+          "gap": 1719.0
+        },
+        {
+          "day": 4,
+          "gap": 1900.0
+        },
+        {
+          "day": 5,
+          "gap": 1780.0
+        },
+        {
+          "day": 6,
+          "gap": 1975.0
+        },
+        {
+          "day": 7,
+          "gap": 3441.0
+        },
+        {
+          "day": 8,
+          "gap": 3661.0
+        },
+        {
+          "day": 9,
+          "gap": 4841.0
+        },
+        {
+          "day": 10,
+          "gap": 5492.0
+        },
+        {
+          "day": 11,
+          "gap": 6092.0
+        },
+        {
+          "day": 12,
+          "gap": 6104.0
+        },
+        {
+          "day": 13,
+          "gap": 7532.0
+        },
+        {
+          "day": 14,
+          "gap": 7501.0
+        },
+        {
+          "day": 15,
+          "gap": 7663.0
+        },
+        {
+          "day": 16,
+          "gap": 8318.0
+        },
+        {
+          "day": 17,
+          "gap": 8468.0
+        },
+        {
+          "day": 18,
+          "gap": 8064.0
+        },
+        {
+          "day": 19,
+          "gap": 8753.0
+        },
+        {
+          "day": 20,
+          "gap": 8159.0
+        },
+        {
+          "day": 21,
+          "gap": 8117.0
+        },
+        {
+          "day": 22,
+          "gap": 8876.0
+        },
+        {
+          "day": 23,
+          "gap": 6829.0
+        },
+        {
+          "day": 24,
+          "gap": 6832.0
+        },
+        {
+          "day": 25,
+          "gap": 6322.0
+        },
+        {
+          "day": 26,
+          "gap": 6099.0
+        },
+        {
+          "day": 27,
+          "gap": 6421.0
+        },
+        {
+          "day": 28,
+          "gap": 6662.0
+        },
+        {
+          "day": 29,
+          "gap": 6257.0
+        }
+      ],
+      "peakGap": 8876.0,
+      "troughGap": 1085.0,
+      "biggestSwingDay": 23,
+      "biggestSwingValue": -2047.0,
+      "lessons": [
+        "We grabbed the lead by day 0 and kept the opponent on the back foot."
+      ]
+    },
+    {
+      "label": "Current",
+      "description": "Message",
+      "opponent": "Dr.Abdulbaset Musleh",
+      "createdAt": "2026-08-07T19:56:49.463000",
+      "delta": 19937.0,
+      "result": "win",
+      "findingStatus": "replay_backed",
+      "title": "Winning line held",
+      "summary": "Multi-worker pasture opener beat Mixed opener by +19,937, with the lead established by day 9.",
+      "ourOpeningStyle": "Multi-worker pasture opener",
+      "opponentOpeningStyle": "Mixed opener",
+      "ourSignature": [
+        "BUILD_PASTURE",
+        "HIRE",
+        "BUY_ANIMAL COW 1",
+        "PICKUP COW 1"
+      ],
+      "opponentSignature": [],
+      "dailyGap": [
+        {
+          "day": 0,
+          "gap": -2979.0
+        },
+        {
+          "day": 1,
+          "gap": -2983.0
+        },
+        {
+          "day": 2,
+          "gap": -2588.0
+        },
+        {
+          "day": 3,
+          "gap": -2516.0
+        },
+        {
+          "day": 4,
+          "gap": -2128.0
+        },
+        {
+          "day": 5,
+          "gap": -1743.0
+        },
+        {
+          "day": 6,
+          "gap": -1457.0
+        },
+        {
+          "day": 7,
+          "gap": -736.0
+        },
+        {
+          "day": 8,
+          "gap": -796.0
+        },
+        {
+          "day": 9,
+          "gap": 1660.0
+        },
+        {
+          "day": 10,
+          "gap": 2991.0
+        },
+        {
+          "day": 11,
+          "gap": 4183.0
+        },
+        {
+          "day": 12,
+          "gap": 3596.0
+        },
+        {
+          "day": 13,
+          "gap": 5709.0
+        },
+        {
+          "day": 14,
+          "gap": 5690.0
+        },
+        {
+          "day": 15,
+          "gap": 6866.0
+        },
+        {
+          "day": 16,
+          "gap": 7134.0
+        },
+        {
+          "day": 17,
+          "gap": 8316.0
+        },
+        {
+          "day": 18,
+          "gap": 8580.0
+        },
+        {
+          "day": 19,
+          "gap": 11409.0
+        },
+        {
+          "day": 20,
+          "gap": 11259.0
+        },
+        {
+          "day": 21,
+          "gap": 12662.0
+        },
+        {
+          "day": 22,
+          "gap": 13926.0
+        },
+        {
+          "day": 23,
+          "gap": 14948.0
+        },
+        {
+          "day": 24,
+          "gap": 15201.0
+        },
+        {
+          "day": 25,
+          "gap": 16691.0
+        },
+        {
+          "day": 26,
+          "gap": 16858.0
+        },
+        {
+          "day": 27,
+          "gap": 18299.0
+        },
+        {
+          "day": 28,
+          "gap": 18464.0
+        },
+        {
+          "day": 29,
+          "gap": 19937.0
+        }
+      ],
+      "peakGap": 19937.0,
+      "troughGap": -2983.0,
+      "biggestSwingDay": 19,
+      "biggestSwingValue": 2829.0,
+      "lessons": [
+        "Replay captured, but no strong recurring lesson stood out from this game yet."
+      ]
+    },
     {
       "label": "Current",
       "description": "Message",
@@ -952,493 +2731,16 @@
         "We were already trailing in cash by day 0, so the opening never established tempo.",
         "The goose-plus-crop line compounded sooner than our animal loop, so we were racing a faster early economy."
       ]
-    },
-    {
-      "label": "Current",
-      "description": "Message",
-      "opponent": "A.K.NITHIN",
-      "createdAt": "2026-08-07T17:04:02.846000",
-      "delta": -19007.0,
-      "result": "loss",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Loss captured",
-      "summary": "Outcome metadata is stored (6,993 vs 26,000, -19,007), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Current",
-      "description": "Message",
-      "opponent": "xmaster6y",
-      "createdAt": "2026-08-07T16:59:59.249000",
-      "delta": 28407.0,
-      "result": "win",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Win captured",
-      "summary": "Outcome metadata is stored (31,919 vs 3,512, +28,407), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Current",
-      "description": "Message",
-      "opponent": "anyasri",
-      "createdAt": "2026-08-07T16:55:59.236000",
-      "delta": 22018.0,
-      "result": "win",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Win captured",
-      "summary": "Outcome metadata is stored (25,018 vs 3,000, +22,018), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Current",
-      "description": "Message",
-      "opponent": "Jatin khandelwal112",
-      "createdAt": "2026-08-07T16:51:59.318000",
-      "delta": -9.0,
-      "result": "loss",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Loss captured",
-      "summary": "Outcome metadata is stored (7,903 vs 7,912, -9), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "bugmaker",
-      "createdAt": "2026-08-07T16:44:06.410000",
-      "delta": -10155.0,
-      "result": "loss",
-      "findingStatus": "replay_backed",
-      "title": "Tempo loss to melon rush",
-      "summary": "Pasture livestock opener lost -10,155 against Melon rush, and the cash race turned negative by day 10.",
-      "ourOpeningStyle": "Pasture livestock opener",
-      "opponentOpeningStyle": "Melon rush",
-      "ourSignature": [
-        "BUILD_PASTURE",
-        "HIRE",
-        "BUY_ANIMAL COW 1",
-        "PICKUP COW 1"
-      ],
-      "opponentSignature": [
-        "HIRE",
-        "BUY_SEED MELON 25",
-        "PLANT MELON",
-        "WATER"
-      ],
-      "dailyGap": [
-        {
-          "day": 0,
-          "gap": 1497.0
-        },
-        {
-          "day": 1,
-          "gap": 1498.0
-        },
-        {
-          "day": 2,
-          "gap": 1699.0
-        },
-        {
-          "day": 3,
-          "gap": 1899.0
-        },
-        {
-          "day": 4,
-          "gap": 2098.0
-        },
-        {
-          "day": 5,
-          "gap": 1977.0
-        },
-        {
-          "day": 6,
-          "gap": 2174.0
-        },
-        {
-          "day": 7,
-          "gap": 3701.0
-        },
-        {
-          "day": 8,
-          "gap": 3897.0
-        },
-        {
-          "day": 9,
-          "gap": 5426.0
-        },
-        {
-          "day": 10,
-          "gap": -1125.0
-        },
-        {
-          "day": 11,
-          "gap": -7386.0
-        },
-        {
-          "day": 12,
-          "gap": -3223.0
-        },
-        {
-          "day": 13,
-          "gap": -1400.0
-        },
-        {
-          "day": 14,
-          "gap": -1209.0
-        },
-        {
-          "day": 15,
-          "gap": -670.0
-        },
-        {
-          "day": 16,
-          "gap": 527.0
-        },
-        {
-          "day": 17,
-          "gap": 1511.0
-        },
-        {
-          "day": 18,
-          "gap": 1859.0
-        },
-        {
-          "day": 19,
-          "gap": 3833.0
-        },
-        {
-          "day": 20,
-          "gap": -3650.0
-        },
-        {
-          "day": 21,
-          "gap": -8694.0
-        },
-        {
-          "day": 22,
-          "gap": -10243.0
-        },
-        {
-          "day": 23,
-          "gap": -12576.0
-        },
-        {
-          "day": 24,
-          "gap": -13426.0
-        },
-        {
-          "day": 25,
-          "gap": -12119.0
-        },
-        {
-          "day": 26,
-          "gap": -12721.0
-        },
-        {
-          "day": 27,
-          "gap": -11774.0
-        },
-        {
-          "day": 28,
-          "gap": -11127.0
-        },
-        {
-          "day": 29,
-          "gap": -10155.0
-        }
-      ],
-      "peakGap": 5426.0,
-      "troughGap": -13426.0,
-      "biggestSwingDay": 20,
-      "biggestSwingValue": -7483.0,
-      "lessons": [
-        "We invested in livestock infrastructure before first income while the opponent started a faster cash engine.",
-        "The decisive swing hit on day 20, when the cash gap moved -7,483.",
-        "This replay lines up with a melon payout spike, which means we did not punish a greedy crop line early enough."
-      ]
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "halfpintcider",
-      "createdAt": "2026-08-07T15:24:03.512000",
-      "delta": 9953.0,
-      "result": "win",
-      "findingStatus": "replay_backed",
-      "title": "Punished melon greed",
-      "summary": "Pasture livestock opener beat Melon rush by +9,953, with the lead established by day 9.",
-      "ourOpeningStyle": "Pasture livestock opener",
-      "opponentOpeningStyle": "Melon rush",
-      "ourSignature": [
-        "BUILD_PASTURE",
-        "HIRE",
-        "BUY_ANIMAL COW 1",
-        "PICKUP COW 1"
-      ],
-      "opponentSignature": [
-        "BUY_SEED MELON 1",
-        "PLANT MELON",
-        "WATER"
-      ],
-      "dailyGap": [
-        {
-          "day": 0,
-          "gap": -1305.0
-        },
-        {
-          "day": 1,
-          "gap": -1306.0
-        },
-        {
-          "day": 2,
-          "gap": -1107.0
-        },
-        {
-          "day": 3,
-          "gap": -909.0
-        },
-        {
-          "day": 4,
-          "gap": -712.0
-        },
-        {
-          "day": 5,
-          "gap": -515.0
-        },
-        {
-          "day": 6,
-          "gap": -418.0
-        },
-        {
-          "day": 7,
-          "gap": -1034.0
-        },
-        {
-          "day": 8,
-          "gap": -937.0
-        },
-        {
-          "day": 9,
-          "gap": 519.0
-        },
-        {
-          "day": 10,
-          "gap": 712.0
-        },
-        {
-          "day": 11,
-          "gap": 1248.0
-        },
-        {
-          "day": 12,
-          "gap": 1520.0
-        },
-        {
-          "day": 13,
-          "gap": 756.0
-        },
-        {
-          "day": 14,
-          "gap": 947.0
-        },
-        {
-          "day": 15,
-          "gap": 1898.0
-        },
-        {
-          "day": 16,
-          "gap": 3268.0
-        },
-        {
-          "day": 17,
-          "gap": 4244.0
-        },
-        {
-          "day": 18,
-          "gap": 5234.0
-        },
-        {
-          "day": 19,
-          "gap": 6237.0
-        },
-        {
-          "day": 20,
-          "gap": 7251.0
-        },
-        {
-          "day": 21,
-          "gap": 7871.0
-        },
-        {
-          "day": 22,
-          "gap": 8921.0
-        },
-        {
-          "day": 23,
-          "gap": 9989.0
-        },
-        {
-          "day": 24,
-          "gap": 11156.0
-        },
-        {
-          "day": 25,
-          "gap": 9953.0
-        },
-        {
-          "day": 26,
-          "gap": 9953.0
-        },
-        {
-          "day": 27,
-          "gap": 9953.0
-        },
-        {
-          "day": 28,
-          "gap": 9953.0
-        },
-        {
-          "day": 29,
-          "gap": 9953.0
-        }
-      ],
-      "peakGap": 11156.0,
-      "troughGap": -1306.0,
-      "biggestSwingDay": 9,
-      "biggestSwingValue": 1456.0,
-      "lessons": [
-        "We survived the early crop investment window and denied the big melon payout from deciding the game."
-      ]
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "Vladislav Yushkevich",
-      "createdAt": "2026-08-07T15:08:00.542000",
-      "delta": -21764.0,
-      "result": "loss",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Loss captured",
-      "summary": "Outcome metadata is stored (21,510 vs 43,274, -21,764), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "Bhuvaneshwari Rebba",
-      "createdAt": "2026-08-07T15:04:01.570000",
-      "delta": 19426.0,
-      "result": "win",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Win captured",
-      "summary": "Outcome metadata is stored (22,426 vs 3,000, +19,426), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "L\u00e9andre ELISHA",
-      "createdAt": "2026-08-07T14:59:59.719000",
-      "delta": -870.0,
-      "result": "loss",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Loss captured",
-      "summary": "Outcome metadata is stored (8,481 vs 9,351, -870), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
-    },
-    {
-      "label": "Previous",
-      "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "maco-macoo",
-      "createdAt": "2026-08-07T14:56:00.540000",
-      "delta": 12888.0,
-      "result": "win",
-      "findingStatus": "metadata_only",
-      "title": "Replay pending: Win captured",
-      "summary": "Outcome metadata is stored (16,287 vs 3,399, +12,888), but a replay-backed breakdown has not been synced yet.",
-      "ourOpeningStyle": null,
-      "opponentOpeningStyle": null,
-      "ourSignature": [],
-      "opponentSignature": [],
-      "dailyGap": [],
-      "peakGap": null,
-      "troughGap": null,
-      "biggestSwingDay": null,
-      "biggestSwingValue": null,
-      "lessons": []
     }
   ],
   "openingBooks": [
     {
       "label": "Current",
       "description": "Message",
-      "opponent": "SACHIN KUMAR",
-      "result": "win",
-      "delta": 25234.0,
-      "createdAt": "2026-08-07T17:44:02.154000",
+      "opponent": "Natural Stupidity",
+      "result": "loss",
+      "delta": -4270.0,
+      "createdAt": "2026-08-07T23:51:42.517000",
       "hasReplay": true,
       "steps": [
         {
@@ -1446,8 +2748,8 @@
           "ourFarmer": "BUILD_PASTURE",
           "ourMarket": "HIRE | HIRE | HIRE",
           "ourHands": "",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "BUY_SEED WHEAT 8 | BUY_SEED MELON 2 | BUY_SEED WHEAT 3",
+          "opponentFarmer": "BUILD_COOP",
+          "opponentMarket": "HIRE | HIRE | HIRE | +3 more",
           "opponentHands": ""
         },
         {
@@ -1455,109 +2757,109 @@
           "ourFarmer": "PASS",
           "ourMarket": "BUY_ANIMAL COW 1",
           "ourHands": "WEST | WEST | WEST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "PICKUP GOOSE 1",
+          "opponentMarket": "HIRE | BUY_ANIMAL GOOSE 1 | BUY_SEED MELON 6",
+          "opponentHands": "WEST | NORTH | WEST | NORTH"
         },
         {
           "step": 3,
           "ourFarmer": "PICKUP COW 1",
           "ourMarket": "",
           "ourHands": "WEST | WEST | WEST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "PLACE GOOSE",
+          "opponentMarket": "BUY_SEED CARROT 6",
+          "opponentHands": "WEST | NORTH | WEST | BUILD_COOP | WEST"
         },
         {
           "step": 4,
           "ourFarmer": "PLACE COW",
           "ourMarket": "",
           "ourHands": "BUILD_PASTURE | NORTH | WEST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "PICKUP GOOSE 1",
+          "opponentMarket": "BUY_PRODUCT WHEAT 2 | BUY_ANIMAL GOOSE 1 | BUY_SEED TOMATO 6",
+          "opponentHands": "BUILD_COOP | NORTH | WEST | WEST | CARE"
         },
         {
           "step": 5,
           "ourFarmer": "PASS",
           "ourMarket": "BUY_PRODUCT WHEAT 10 | BUY_ANIMAL COW 1",
           "ourHands": "PASS | BUILD_PASTURE | WEST",
-          "opponentFarmer": "PASS",
+          "opponentFarmer": "NORTH",
           "opponentMarket": "",
-          "opponentHands": ""
+          "opponentHands": "EAST | BUILD_COOP | NORTH | BUILD_COOP | PICKUP GOOSE 1"
         },
         {
           "step": 6,
           "ourFarmer": "PICKUP WHEAT 10",
           "ourMarket": "BUY_ANIMAL SHEEP 1",
           "ourHands": "EAST | PASS | NORTH",
-          "opponentFarmer": "PASS",
+          "opponentFarmer": "NORTH",
           "opponentMarket": "",
-          "opponentHands": ""
+          "opponentHands": "PICKUP GOOSE 1 | SOUTH | BUILD_COOP | EAST | WEST"
         },
         {
           "step": 7,
           "ourFarmer": "FEED",
           "ourMarket": "",
           "ourHands": "PICKUP COW 1 | EAST | BUILD_PASTURE",
-          "opponentFarmer": "PASS",
+          "opponentFarmer": "PLACE GOOSE",
           "opponentMarket": "",
-          "opponentHands": ""
+          "opponentHands": "NORTH | SOUTH | EAST | NORTH | NORTH"
         },
         {
           "step": 8,
           "ourFarmer": "CARE",
           "ourMarket": "",
           "ourHands": "WEST | EAST | EAST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "CARE",
+          "opponentMarket": "BUY_PRODUCT WHEAT 4",
+          "opponentHands": "PLACE GOOSE | PICKUP WHEAT 2 | NORTH | NORTH | PLACE GOOSE"
         },
         {
           "step": 9,
           "ourFarmer": "PASS",
           "ourMarket": "",
           "ourHands": "PLACE COW | PICKUP SHEEP 1 | EAST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "SOUTH",
+          "opponentMarket": "BUY_PRODUCT WHEAT 4",
+          "opponentHands": "SOUTH | NORTH | CARE | PLANT WHEAT | NORTH"
         },
         {
           "step": 10,
           "ourFarmer": "PASS",
           "ourMarket": "BUY_PRODUCT WHEAT 10 | BUY_ANIMAL SHEEP 1",
           "ourHands": "EAST | WEST | PASS",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "CARE",
+          "opponentMarket": "BUY_PRODUCT WHEAT 2",
+          "opponentHands": "PICKUP WHEAT 2 | NORTH | WEST | WATER | PLANT MELON"
         },
         {
           "step": 11,
           "ourFarmer": "PASS",
           "ourMarket": "",
           "ourHands": "PICKUP WHEAT 10 | WEST | EAST",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "",
-          "opponentHands": ""
+          "opponentFarmer": "WEST",
+          "opponentMarket": "BUY_SEED WHEAT 1",
+          "opponentHands": "WEST | FEED | PLANT CARROT | NORTH | WATER"
         },
         {
           "step": 12,
           "ourFarmer": "PASS",
           "ourMarket": "",
           "ourHands": "WEST | PLACE SHEEP | PICKUP SHEEP 1",
-          "opponentFarmer": "PASS",
+          "opponentFarmer": "WEST",
           "opponentMarket": "",
-          "opponentHands": ""
+          "opponentHands": "NORTH | SOUTH | WATER | PLANT WHEAT | NORTH"
         }
       ]
     },
     {
       "label": "Previous",
       "description": "Planner v1: sim+search+opponent model+dual-worker animals",
-      "opponent": "bugmaker",
+      "opponent": "dimitris_x94",
       "result": "loss",
-      "delta": -10155.0,
-      "createdAt": "2026-08-07T16:44:06.410000",
+      "delta": -8211.0,
+      "createdAt": "2026-08-07T23:23:40.741000",
       "hasReplay": true,
       "steps": [
         {
@@ -1565,8 +2867,8 @@
           "ourFarmer": "BUILD_PASTURE",
           "ourMarket": "HIRE",
           "ourHands": "",
-          "opponentFarmer": "PASS",
-          "opponentMarket": "HIRE | HIRE | BUY_SEED MELON 25",
+          "opponentFarmer": "NORTH",
+          "opponentMarket": "BUY_SEED MELON 8",
           "opponentHands": ""
         },
         {
@@ -1576,7 +2878,7 @@
           "ourHands": "WEST",
           "opponentFarmer": "PLANT MELON",
           "opponentMarket": "",
-          "opponentHands": "WEST | WEST"
+          "opponentHands": ""
         },
         {
           "step": 3,
@@ -1584,8 +2886,8 @@
           "ourMarket": "",
           "ourHands": "WEST",
           "opponentFarmer": "WATER",
-          "opponentMarket": "BUY_SEED MELON 1",
-          "opponentHands": "WATER | NORTH"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 4,
@@ -1594,7 +2896,7 @@
           "ourHands": "BUILD_PASTURE",
           "opponentFarmer": "NORTH",
           "opponentMarket": "",
-          "opponentHands": "WEST | PLANT MELON"
+          "opponentHands": ""
         },
         {
           "step": 5,
@@ -1602,8 +2904,8 @@
           "ourMarket": "BUY_PRODUCT WHEAT 10 | BUY_ANIMAL SHEEP 1",
           "ourHands": "PASS",
           "opponentFarmer": "PLANT MELON",
-          "opponentMarket": "BUY_SEED MELON 1",
-          "opponentHands": "WATER | WATER"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 6,
@@ -1611,17 +2913,17 @@
           "ourMarket": "",
           "ourHands": "EAST",
           "opponentFarmer": "WATER",
-          "opponentMarket": "BUY_SEED MELON 1",
-          "opponentHands": "NORTH | WEST"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 7,
           "ourFarmer": "FEED",
           "ourMarket": "",
           "ourHands": "PICKUP SHEEP 1",
-          "opponentFarmer": "NORTH",
+          "opponentFarmer": "WEST",
           "opponentMarket": "",
-          "opponentHands": "PLANT MELON | PLANT MELON"
+          "opponentHands": ""
         },
         {
           "step": 8,
@@ -1629,8 +2931,8 @@
           "ourMarket": "",
           "ourHands": "WEST",
           "opponentFarmer": "PLANT MELON",
-          "opponentMarket": "BUY_SEED MELON 2",
-          "opponentHands": "WATER | WATER"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 9,
@@ -1638,17 +2940,17 @@
           "ourMarket": "",
           "ourHands": "PLACE SHEEP",
           "opponentFarmer": "WATER",
-          "opponentMarket": "BUY_SEED MELON 1",
-          "opponentHands": "NORTH | NORTH"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 10,
           "ourFarmer": "PASS",
           "ourMarket": "BUY_PRODUCT WHEAT 10",
           "ourHands": "EAST",
-          "opponentFarmer": "NORTH",
+          "opponentFarmer": "WEST",
           "opponentMarket": "",
-          "opponentHands": "PLANT MELON | PLANT MELON"
+          "opponentHands": ""
         },
         {
           "step": 11,
@@ -1656,8 +2958,8 @@
           "ourMarket": "",
           "ourHands": "PICKUP WHEAT 10",
           "opponentFarmer": "PLANT MELON",
-          "opponentMarket": "BUY_SEED MELON 2",
-          "opponentHands": "WATER | WATER"
+          "opponentMarket": "",
+          "opponentHands": ""
         },
         {
           "step": 12,
@@ -1665,10 +2967,314 @@
           "ourMarket": "",
           "ourHands": "WEST",
           "opponentFarmer": "WATER",
-          "opponentMarket": "BUY_SEED MELON 1",
-          "opponentHands": "NORTH | NORTH"
+          "opponentMarket": "",
+          "opponentHands": ""
         }
       ]
     }
-  ]
+  ],
+  "pastOpponentBenchmark": {
+    "available": true,
+    "run": {
+      "id": 8,
+      "startedAt": "2026-08-07 22:30:38",
+      "completedAt": "2026-08-07 22:31:38",
+      "candidateLabel": "v5",
+      "seedCount": 1,
+      "caseCount": 4,
+      "notes": "Past opponent archetypes from replay-backed Kaggle findings."
+    },
+    "historicalCases": [
+      {
+        "label": "Current",
+        "episodeId": 90846894,
+        "createdAt": "2026-08-07T23:51:42.517000",
+        "opponent": "Natural Stupidity",
+        "result": "loss",
+        "delta": -4270.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Opening tempo lost immediately"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90841082,
+        "createdAt": "2026-08-07T23:23:40.741000",
+        "opponent": "dimitris_x94",
+        "result": "loss",
+        "delta": -8211.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Tempo loss to melon rush"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90832118,
+        "createdAt": "2026-08-07T22:39:13.333000",
+        "opponent": "Disleve Kanku",
+        "result": "loss",
+        "delta": -6656.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Tempo loss to melon rush"
+      },
+      {
+        "label": "Current",
+        "episodeId": 90827149,
+        "createdAt": "2026-08-07T22:15:15.418000",
+        "opponent": "pk210495",
+        "result": "loss",
+        "delta": -7572.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Opening tempo lost immediately"
+      },
+      {
+        "label": "Current",
+        "episodeId": 90768077,
+        "createdAt": "2026-08-07T17:24:03.670000",
+        "opponent": "Goups",
+        "result": "loss",
+        "delta": -11415.0,
+        "opponentOpeningStyle": "Goose + crop opener",
+        "title": "Opening tempo lost immediately"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90759939,
+        "createdAt": "2026-08-07T16:44:06.410000",
+        "opponent": "bugmaker",
+        "result": "loss",
+        "delta": -10155.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Tempo loss to melon rush"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90740557,
+        "createdAt": "2026-08-07T15:08:00.542000",
+        "opponent": "Vladislav Yushkevich",
+        "result": "loss",
+        "delta": -21764.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Tempo loss to melon rush"
+      },
+      {
+        "label": "Current",
+        "episodeId": 90825512,
+        "createdAt": "2026-08-07T22:07:13.690000",
+        "opponent": "RMS Danaraj",
+        "result": "win",
+        "delta": 19796.0,
+        "opponentOpeningStyle": "Pasture livestock opener",
+        "title": "Winning line held"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90822153,
+        "createdAt": "2026-08-07T21:51:15.101000",
+        "opponent": "Abiram Bharathi S.A",
+        "result": "win",
+        "delta": 14762.0,
+        "opponentOpeningStyle": "Wheat crop opener",
+        "title": "Winning line held"
+      },
+      {
+        "label": "Current",
+        "episodeId": 90820474,
+        "createdAt": "2026-08-07T21:43:14.659000",
+        "opponent": "Shivam_2212",
+        "result": "win",
+        "delta": 35439.0,
+        "opponentOpeningStyle": "Mixed opener",
+        "title": "Winning line held"
+      },
+      {
+        "label": "Current",
+        "episodeId": 90814792,
+        "createdAt": "2026-08-07T21:15:12.957000",
+        "opponent": "Bretokce 3amich",
+        "result": "win",
+        "delta": 24948.0,
+        "opponentOpeningStyle": "Mixed opener",
+        "title": "Winning line held"
+      },
+      {
+        "label": "Previous",
+        "episodeId": 90800661,
+        "createdAt": "2026-08-07T20:04:50.394000",
+        "opponent": "PxlPau",
+        "result": "win",
+        "delta": 6257.0,
+        "opponentOpeningStyle": "Goose + crop opener",
+        "title": "Winning line held"
+      }
+    ],
+    "comparisonRows": [
+      {
+        "candidateLabel": "v5",
+        "runId": 8,
+        "completedAt": "2026-08-07 22:31:38",
+        "seedCount": 1,
+        "caseCount": 4,
+        "games": 8,
+        "wins": 7,
+        "losses": 1,
+        "ties": 0,
+        "avgDelta": 11741.0,
+        "avgCandidateReward": 24025.5,
+        "avgOpponentReward": 12284.5,
+        "maxTurnMs": 551.5719590475783
+      },
+      {
+        "candidateLabel": "submission",
+        "runId": 2,
+        "completedAt": "2026-08-07 21:53:37",
+        "seedCount": 2,
+        "caseCount": 4,
+        "games": 16,
+        "wins": 15,
+        "losses": 1,
+        "ties": 0,
+        "avgDelta": 10011.1875,
+        "avgCandidateReward": 24312.875,
+        "avgOpponentReward": 14301.6875,
+        "maxTurnMs": 1568.75737500377
+      },
+      {
+        "candidateLabel": "v2",
+        "runId": 7,
+        "completedAt": "2026-08-07 22:21:27",
+        "seedCount": 1,
+        "caseCount": 4,
+        "games": 8,
+        "wins": 8,
+        "losses": 0,
+        "ties": 0,
+        "avgDelta": 9581.125,
+        "avgCandidateReward": 24421.25,
+        "avgOpponentReward": 14840.125,
+        "maxTurnMs": 399.48700001696125
+      },
+      {
+        "candidateLabel": "v3",
+        "runId": 5,
+        "completedAt": "2026-08-07 22:06:37",
+        "seedCount": 1,
+        "caseCount": 4,
+        "games": 8,
+        "wins": 7,
+        "losses": 1,
+        "ties": 0,
+        "avgDelta": 9566.375,
+        "avgCandidateReward": 24419.125,
+        "avgOpponentReward": 14852.75,
+        "maxTurnMs": 880.0958750071004
+      },
+      {
+        "candidateLabel": "v4",
+        "runId": 6,
+        "completedAt": "2026-08-07 22:07:56",
+        "seedCount": 1,
+        "caseCount": 4,
+        "games": 8,
+        "wins": 7,
+        "losses": 1,
+        "ties": 0,
+        "avgDelta": 9204.875,
+        "avgCandidateReward": 24038.875,
+        "avgOpponentReward": 14834.0,
+        "maxTurnMs": 703.0218750005588
+      },
+      {
+        "candidateLabel": "v1",
+        "runId": 3,
+        "completedAt": "2026-08-07 22:03:47",
+        "seedCount": 1,
+        "caseCount": 4,
+        "games": 8,
+        "wins": 8,
+        "losses": 0,
+        "ties": 0,
+        "avgDelta": 5225.5,
+        "avgCandidateReward": 20008.0,
+        "avgOpponentReward": 14782.5,
+        "maxTurnMs": 796.5661669732071
+      }
+    ],
+    "rows": [
+      {
+        "episodeId": 90768077,
+        "label": "Current",
+        "opponent": "Goups",
+        "historicalResult": "loss",
+        "historicalDelta": -11415.0,
+        "opponentOpeningStyle": "Goose + crop opener",
+        "title": "Opening tempo lost immediately",
+        "mappedArchetype": "past_goose_crop_wheat_2q",
+        "archetypeDescription": "Goose farmer plus wheat worker, approximating the fast goose/crop tempo loss.",
+        "games": 2,
+        "wins": 1,
+        "losses": 1,
+        "ties": 0,
+        "avgDelta": 10107.5,
+        "avgCandidateReward": 20971.5,
+        "avgOpponentReward": 10864.0,
+        "maxTurnMs": 469.04349996475503
+      },
+      {
+        "episodeId": 90759939,
+        "label": "Previous",
+        "opponent": "bugmaker",
+        "historicalResult": "loss",
+        "historicalDelta": -10155.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Tempo loss to melon rush",
+        "mappedArchetype": "bugmaker_melon_rush_2q",
+        "archetypeDescription": "Bugmaker replay profile: two-quadrant melon rush pressure.",
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "ties": 0,
+        "avgDelta": 12285.5,
+        "avgCandidateReward": 25043.5,
+        "avgOpponentReward": 12758.0,
+        "maxTurnMs": 393.13933305675164
+      },
+      {
+        "episodeId": 90743710,
+        "label": "Previous",
+        "opponent": "halfpintcider",
+        "historicalResult": "win",
+        "historicalDelta": 9953.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Punished melon greed",
+        "mappedArchetype": "past_melon_rush_2q",
+        "archetypeDescription": "Two-quadrant melon expansion, matching the replay-backed melon rush threat.",
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "ties": 0,
+        "avgDelta": 12285.5,
+        "avgCandidateReward": 25043.5,
+        "avgOpponentReward": 12758.0,
+        "maxTurnMs": 551.5719590475783
+      },
+      {
+        "episodeId": 90772152,
+        "label": "Current",
+        "opponent": "SACHIN KUMAR",
+        "historicalResult": "win",
+        "historicalDelta": 25234.0,
+        "opponentOpeningStyle": "Melon rush",
+        "title": "Punished melon greed",
+        "mappedArchetype": "past_melon_rush_2q",
+        "archetypeDescription": "Two-quadrant melon expansion, matching the replay-backed melon rush threat.",
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "ties": 0,
+        "avgDelta": 12285.5,
+        "avgCandidateReward": 25043.5,
+        "avgOpponentReward": 12758.0,
+        "maxTurnMs": 392.3264999757521
+      }
+    ]
+  }
 }

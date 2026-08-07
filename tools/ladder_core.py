@@ -171,6 +171,139 @@ CREATE INDEX IF NOT EXISTS idx_kaggle_steps_episode
   ON kaggle_episode_steps(episode_id, step_index);
 CREATE INDEX IF NOT EXISTS idx_kaggle_findings_submission
   ON kaggle_episode_findings(submission_id, result, finding_status);
+CREATE TABLE IF NOT EXISTS scenario_sweeps (
+  id INTEGER PRIMARY KEY,
+  started_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  completed_at TEXT,
+  seed_count INTEGER NOT NULL,
+  scenario_count INTEGER NOT NULL,
+  matchup_count INTEGER NOT NULL,
+  config_json TEXT NOT NULL,
+  notes TEXT
+);
+CREATE TABLE IF NOT EXISTS scenario_specs (
+  id INTEGER PRIMARY KEY,
+  sweep_id INTEGER NOT NULL,
+  label TEXT NOT NULL,
+  family TEXT NOT NULL,
+  description TEXT NOT NULL,
+  params_json TEXT NOT NULL,
+  UNIQUE(sweep_id, label),
+  FOREIGN KEY(sweep_id) REFERENCES scenario_sweeps(id)
+);
+CREATE TABLE IF NOT EXISTS scenario_games (
+  id INTEGER PRIMARY KEY,
+  sweep_id INTEGER NOT NULL,
+  seed INTEGER NOT NULL,
+  scenario0_id INTEGER NOT NULL,
+  scenario1_id INTEGER NOT NULL,
+  score0 REAL NOT NULL,
+  score1 REAL NOT NULL,
+  winner INTEGER,
+  elapsed_ms REAL NOT NULL,
+  replay_path TEXT,
+  FOREIGN KEY(sweep_id) REFERENCES scenario_sweeps(id),
+  FOREIGN KEY(scenario0_id) REFERENCES scenario_specs(id),
+  FOREIGN KEY(scenario1_id) REFERENCES scenario_specs(id)
+);
+CREATE TABLE IF NOT EXISTS scenario_player_results (
+  game_id INTEGER NOT NULL,
+  player INTEGER NOT NULL,
+  scenario_id INTEGER NOT NULL,
+  money REAL NOT NULL,
+  animals INTEGER NOT NULL,
+  land_quadrants INTEGER NOT NULL,
+  max_workers INTEGER NOT NULL,
+  hires_ordered INTEGER NOT NULL,
+  agent_runtime_ms REAL NOT NULL,
+  max_turn_ms REAL NOT NULL,
+  money_by_day_json TEXT NOT NULL DEFAULT '{}',
+  track_json TEXT NOT NULL DEFAULT '{}',
+  PRIMARY KEY(game_id, player),
+  FOREIGN KEY(game_id) REFERENCES scenario_games(id),
+  FOREIGN KEY(scenario_id) REFERENCES scenario_specs(id)
+);
+CREATE TABLE IF NOT EXISTS scenario_day_metrics (
+  game_id INTEGER NOT NULL,
+  player INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  money REAL NOT NULL,
+  animals INTEGER NOT NULL,
+  land_quadrants INTEGER NOT NULL,
+  workers INTEGER NOT NULL,
+  PRIMARY KEY(game_id, player, day),
+  FOREIGN KEY(game_id) REFERENCES scenario_games(id)
+);
+CREATE TABLE IF NOT EXISTS scenario_step_metrics (
+  game_id INTEGER NOT NULL,
+  player INTEGER NOT NULL,
+  step_index INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  hour INTEGER NOT NULL,
+  money REAL NOT NULL,
+  animals INTEGER NOT NULL,
+  land_quadrants INTEGER NOT NULL,
+  workers INTEGER NOT NULL,
+  PRIMARY KEY(game_id, player, step_index),
+  FOREIGN KEY(game_id) REFERENCES scenario_games(id)
+);
+CREATE INDEX IF NOT EXISTS idx_scenario_specs_sweep
+  ON scenario_specs(sweep_id, family, label);
+CREATE INDEX IF NOT EXISTS idx_scenario_games_sweep
+  ON scenario_games(sweep_id, seed);
+CREATE INDEX IF NOT EXISTS idx_scenario_player_results_scenario
+  ON scenario_player_results(scenario_id, money);
+CREATE INDEX IF NOT EXISTS idx_scenario_day_metrics_game
+  ON scenario_day_metrics(game_id, player, day);
+CREATE TABLE IF NOT EXISTS past_opponent_benchmark_runs (
+  id INTEGER PRIMARY KEY,
+  started_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  completed_at TEXT,
+  candidate_label TEXT NOT NULL,
+  seed_count INTEGER NOT NULL,
+  case_count INTEGER NOT NULL,
+  config_json TEXT NOT NULL,
+  notes TEXT
+);
+CREATE TABLE IF NOT EXISTS past_opponent_benchmark_cases (
+  id INTEGER PRIMARY KEY,
+  run_id INTEGER NOT NULL,
+  episode_id INTEGER NOT NULL,
+  submission_id INTEGER NOT NULL,
+  submission_label TEXT,
+  opponent_team_name TEXT,
+  historical_result TEXT,
+  historical_delta REAL,
+  opponent_opening_style TEXT,
+  diagnosis_title TEXT,
+  diagnosis_summary TEXT,
+  mapped_archetype TEXT NOT NULL,
+  archetype_description TEXT NOT NULL,
+  UNIQUE(run_id, episode_id),
+  FOREIGN KEY(run_id) REFERENCES past_opponent_benchmark_runs(id)
+);
+CREATE TABLE IF NOT EXISTS past_opponent_benchmark_games (
+  id INTEGER PRIMARY KEY,
+  run_id INTEGER NOT NULL,
+  case_id INTEGER NOT NULL,
+  seed INTEGER NOT NULL,
+  candidate_player INTEGER NOT NULL,
+  candidate_reward REAL NOT NULL,
+  opponent_reward REAL NOT NULL,
+  reward_delta REAL NOT NULL,
+  result TEXT NOT NULL,
+  elapsed_ms REAL NOT NULL,
+  candidate_status TEXT,
+  opponent_status TEXT,
+  candidate_avg_turn_ms REAL NOT NULL DEFAULT 0,
+  candidate_max_turn_ms REAL NOT NULL DEFAULT 0,
+  FOREIGN KEY(run_id) REFERENCES past_opponent_benchmark_runs(id),
+  FOREIGN KEY(case_id) REFERENCES past_opponent_benchmark_cases(id)
+);
+CREATE INDEX IF NOT EXISTS idx_past_benchmark_runs_started
+  ON past_opponent_benchmark_runs(started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_past_benchmark_games_run
+  ON past_opponent_benchmark_games(run_id, case_id);
 """
 
 

@@ -368,6 +368,176 @@ def opening_books(db, submissions):
     return books
 
 
+def historical_opponent_cases(db):
+    if not table_exists(db, "kaggle_episode_findings"):
+        return []
+    rows = db.execute(
+        """
+        SELECT COALESCE(t.label,'Submission ' || e.submission_id),e.id,e.created_at,
+               e.opponent_team_name,e.result,e.reward_delta,f.opponent_opening_style,
+               f.diagnosis_title
+        FROM kaggle_episodes e
+        JOIN kaggle_episode_findings f ON f.episode_id=e.id
+        LEFT JOIN kaggle_submission_tags t ON t.submission_id=e.submission_id
+        WHERE COALESCE(t.is_tracked,0)=1
+          AND f.finding_status='replay_backed'
+          AND f.opponent_opening_style IS NOT NULL
+          AND TRIM(f.opponent_opening_style) != ''
+        ORDER BY CASE WHEN e.result='loss' THEN 0 ELSE 1 END,e.created_at DESC
+        LIMIT 12
+        """
+    ).fetchall()
+    return [
+        {
+            "label": row[0],
+            "episodeId": row[1],
+            "createdAt": row[2],
+            "opponent": row[3],
+            "result": row[4],
+            "delta": row[5],
+            "opponentOpeningStyle": row[6],
+            "title": row[7],
+        }
+        for row in rows
+    ]
+
+
+def past_opponent_benchmark(db):
+    historical_cases = historical_opponent_cases(db)
+    if not table_exists(db, "past_opponent_benchmark_runs"):
+        return {
+            "available": False,
+            "historicalCases": historical_cases,
+            "comparisonRows": [],
+            "rows": [],
+        }
+    run = db.execute(
+        """
+        SELECT id,started_at,completed_at,candidate_label,seed_count,case_count,notes
+        FROM past_opponent_benchmark_runs
+        ORDER BY id DESC LIMIT 1
+        """
+    ).fetchone()
+    if run is None:
+        return {
+            "available": False,
+            "historicalCases": historical_cases,
+            "comparisonRows": [],
+            "rows": [],
+        }
+    comparison_rows = db.execute(
+        """
+        WITH latest AS (
+          SELECT candidate_label,MAX(id) AS run_id
+          FROM past_opponent_benchmark_runs
+          WHERE completed_at IS NOT NULL
+          GROUP BY candidate_label
+        )
+        SELECT
+          r.candidate_label,
+          r.id,
+          r.completed_at,
+          r.seed_count,
+          r.case_count,
+          COUNT(g.id) AS games,
+          SUM(CASE WHEN g.result='win' THEN 1 ELSE 0 END) AS wins,
+          SUM(CASE WHEN g.result='loss' THEN 1 ELSE 0 END) AS losses,
+          SUM(CASE WHEN g.result='tie' THEN 1 ELSE 0 END) AS ties,
+          AVG(g.reward_delta) AS avg_delta,
+          AVG(g.candidate_reward) AS avg_candidate_reward,
+          AVG(g.opponent_reward) AS avg_opponent_reward,
+          MAX(g.candidate_max_turn_ms) AS max_turn_ms
+        FROM latest
+        JOIN past_opponent_benchmark_runs r ON r.id=latest.run_id
+        LEFT JOIN past_opponent_benchmark_games g ON g.run_id=r.id
+        GROUP BY r.id
+        ORDER BY avg_delta DESC,r.candidate_label ASC
+        """
+    ).fetchall()
+    rows = db.execute(
+        """
+        SELECT
+          c.episode_id,
+          c.submission_label,
+          c.opponent_team_name,
+          c.historical_result,
+          c.historical_delta,
+          c.opponent_opening_style,
+          c.diagnosis_title,
+          c.mapped_archetype,
+          c.archetype_description,
+          COUNT(g.id) AS games,
+          SUM(CASE WHEN g.result='win' THEN 1 ELSE 0 END) AS wins,
+          SUM(CASE WHEN g.result='loss' THEN 1 ELSE 0 END) AS losses,
+          SUM(CASE WHEN g.result='tie' THEN 1 ELSE 0 END) AS ties,
+          AVG(g.reward_delta) AS avg_delta,
+          AVG(g.candidate_reward) AS avg_candidate_reward,
+          AVG(g.opponent_reward) AS avg_opponent_reward,
+          MAX(g.candidate_max_turn_ms) AS max_turn_ms
+        FROM past_opponent_benchmark_cases c
+        LEFT JOIN past_opponent_benchmark_games g ON g.case_id=c.id
+        WHERE c.run_id=?
+        GROUP BY c.id
+        ORDER BY CASE WHEN c.historical_result='loss' THEN 0 ELSE 1 END,
+                 c.historical_delta ASC,c.episode_id DESC
+        """,
+        (run[0],),
+    ).fetchall()
+    return {
+        "available": True,
+        "run": {
+            "id": run[0],
+            "startedAt": run[1],
+            "completedAt": run[2],
+            "candidateLabel": run[3],
+            "seedCount": run[4],
+            "caseCount": run[5],
+            "notes": run[6],
+        },
+        "historicalCases": historical_cases,
+        "comparisonRows": [
+            {
+                "candidateLabel": row[0],
+                "runId": row[1],
+                "completedAt": row[2],
+                "seedCount": row[3],
+                "caseCount": row[4],
+                "games": row[5] or 0,
+                "wins": row[6] or 0,
+                "losses": row[7] or 0,
+                "ties": row[8] or 0,
+                "avgDelta": row[9],
+                "avgCandidateReward": row[10],
+                "avgOpponentReward": row[11],
+                "maxTurnMs": row[12],
+            }
+            for row in comparison_rows
+        ],
+        "rows": [
+            {
+                "episodeId": row[0],
+                "label": row[1],
+                "opponent": row[2],
+                "historicalResult": row[3],
+                "historicalDelta": row[4],
+                "opponentOpeningStyle": row[5],
+                "title": row[6],
+                "mappedArchetype": row[7],
+                "archetypeDescription": row[8],
+                "games": row[9] or 0,
+                "wins": row[10] or 0,
+                "losses": row[11] or 0,
+                "ties": row[12] or 0,
+                "avgDelta": row[13],
+                "avgCandidateReward": row[14],
+                "avgOpponentReward": row[15],
+                "maxTurnMs": row[16],
+            }
+            for row in rows
+        ],
+    }
+
+
 def export_snapshot(db_path, output_path):
     db = sqlite3.connect(db_path, timeout=30)
     db.execute("PRAGMA busy_timeout = 30000")
@@ -382,6 +552,12 @@ def export_snapshot(db_path, output_path):
         "findingsLedger": [],
         "filmNotes": [],
         "openingBooks": [],
+        "pastOpponentBenchmark": {
+            "available": False,
+            "historicalCases": [],
+            "comparisonRows": [],
+            "rows": [],
+        },
     }
     if has_kaggle_data(db):
         submissions = tracked_submissions(db)
@@ -394,6 +570,7 @@ def export_snapshot(db_path, output_path):
             "findingsLedger": findings_ledger(db),
             "filmNotes": film_notes(db),
             "openingBooks": opening_books(db, submissions),
+            "pastOpponentBenchmark": past_opponent_benchmark(db),
         })
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2))

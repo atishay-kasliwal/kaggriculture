@@ -3,6 +3,7 @@
 import argparse
 import json
 import sqlite3
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ DEFAULT_DB = Path(".ladder/ladder.sqlite3")
 DEFAULT_ARTIFACTS = Path(".ladder/kaggle")
 DEFAULT_DASHBOARD = Path(".ladder/dashboard.html")
 DEFAULT_REACT_SNAPSHOT = Path("dashboard-react/src/generated/dashboardSnapshot.json")
+DEFAULT_REACT_APP_DIR = Path("dashboard-react")
 DEFAULT_ACTION = {"farmer": ["PASS"], "hands": [], "market": []}
 
 
@@ -468,6 +470,17 @@ def sync_episode_findings(db, episode_id, submission_id, result, reward_delta, o
     )
 
 
+def build_react_app(app_dir):
+    package_json = app_dir / "package.json"
+    if not package_json.exists():
+        raise SystemExit(f"React app build requested, but {package_json} was not found.")
+    subprocess.run(
+        ["npm", "run", "build"],
+        cwd=app_dir,
+        check=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--competition", default=DEFAULT_COMPETITION)
@@ -475,6 +488,7 @@ def main():
     parser.add_argument("--artifacts-dir", type=Path, default=DEFAULT_ARTIFACTS)
     parser.add_argument("--dashboard", type=Path, default=DEFAULT_DASHBOARD)
     parser.add_argument("--react-snapshot", type=Path, default=DEFAULT_REACT_SNAPSHOT)
+    parser.add_argument("--react-app-dir", type=Path, default=DEFAULT_REACT_APP_DIR)
     parser.add_argument("--page-size", type=int, default=20)
     parser.add_argument("--max-episodes", type=int, default=12)
     parser.add_argument("--artifact-episodes", type=int, default=4)
@@ -486,6 +500,7 @@ def main():
     parser.add_argument("--refresh-artifacts", action="store_true")
     parser.add_argument("--refresh-dashboard", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--refresh-react-snapshot", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--build-react-app", action=argparse.BooleanOptionalAction, default=False)
     args = parser.parse_args()
 
     args.db.parent.mkdir(parents=True, exist_ok=True)
@@ -633,6 +648,9 @@ def main():
     if args.refresh_react_snapshot:
         snapshot_path = export_snapshot(args.db, args.react_snapshot)
         print(f"React snapshot: {snapshot_path}")
+    if args.build_react_app:
+        build_react_app(args.react_app_dir)
+        print(f"React build: {(args.react_app_dir / 'dist' / 'index.html').resolve()}")
     print(f"Database: {args.db.resolve()}")
     print(f"Tracked submissions: {tracked_ids}")
     print(f"Synced submissions: {len(submissions)}")
