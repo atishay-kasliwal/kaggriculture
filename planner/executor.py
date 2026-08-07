@@ -1,18 +1,13 @@
 """Wraps planner/search.py's periodic strategy choice into a live agent(obs)
 function: replans every `replan_interval_days` (search runs off the REAL
 game state each time, not a stale snapshot), delegating actual turns to
-whichever candidate policy search picked.
-
-Known limitation: switching strategies mid-game doesn't clean up whatever
-the previous strategy left behind (e.g. a still-growing crop of a different
-type sitting on the "home" tile) -- the new policy just ignores tiles it
-doesn't recognize as its own crop/animal until they naturally decay or get
-DIG'd. Not fixed here; Phase 7's emergency_handler / a smarter transition
-step is the right place for it if replanning turns out to switch often in
-practice (see tools/run_planner_headtohead.py for how often it actually does).
-"""
+whichever candidate policy search picked, then layers two policy-agnostic
+safety nets on top of the chosen action (Phase 6's endgame purchase guard,
+Phase 7's emergency_handler for orphaned at-risk tiles from a strategy
+switch)."""
 from sim.mechanics import CROPS, ANIMALS
 from . import search as search_module
+from .emergency_handler import apply_emergency_override
 
 
 def _suppress_wasted_purchases(action, days_remaining):
@@ -77,7 +72,9 @@ def make_planner_agent(config, horizon_days="remaining", replan_interval_days=5,
             if verbose:
                 print(f"[planner] day {day}: replanned -> {label}  top3={ranked[:3]}")
         action = state["active_agent"](obs)
-        return _suppress_wasted_purchases(action, season_days - day)
+        action = _suppress_wasted_purchases(action, season_days - day)
+        me = obs["farms"][obs["player"]]
+        return apply_emergency_override(action, me)
 
     agent.state = state
     return agent

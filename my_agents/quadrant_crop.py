@@ -6,6 +6,7 @@ watered/harvested per day, since that -- not the $1k-4k sticker price --
 is the real constraint on whether buying land pays off.
 """
 from my_agents.single_crop_loop import CROP_INFO
+from my_agents.path_planner import next_op_for_crop
 
 QUADRANT_TILES = [(x, y) for x in range(5) for y in range(5)]  # NW quadrant
 NE_TILES = [(x, y) for x in range(5, 10) for y in range(5)]
@@ -33,18 +34,6 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
     track.setdefault("money_by_day", {})
     track.setdefault("tiles_watered_today", 0)
     track.setdefault("water_actions_by_day", {})
-
-    def tile_need(tile, day):
-        """Return a priority number (lower = more urgent) or None if no action needed."""
-        if tile is None:
-            return 2  # plantable
-        if isinstance(tile, dict) and tile.get("kind") == "PLANT" and tile.get("crop") == crop:
-            age = day - tile["planted_day"]
-            if not tile["watered_today"]:
-                return 0  # most urgent: avoid weed
-            if tile["yield_units"] > 0 and age >= harvest_wait:
-                return 1  # harvest
-        return None
 
     def agent(obs):
         player = obs["player"]
@@ -81,32 +70,9 @@ def make_agent(crop, wait_days=None, track=None, max_seed_stock=MAX_SEED_STOCK,
             market.append(["SELL", crop, shed_qty])
             track["units_sold"] += shed_qty
 
-        # find nearest tile needing action, preferring urgency then distance
-        candidates = []
-        for (x, y) in managed_tiles:
-            need = tile_need(me["tiles"][y][x], day)
-            if need is not None and not (need == 2 and seeds == 0):
-                dist = abs(x - fx) + abs(y - fy)
-                candidates.append((need, dist, x, y))
-
-        farmer_op = ["PASS"]
-        if candidates:
-            candidates.sort()
-            _, dist, tx, ty = candidates[0]
-            if (tx, ty) == (fx, fy):
-                tile = me["tiles"][fy][fx]
-                if tile is None:
-                    farmer_op = ["PLANT", crop]
-                elif not tile["watered_today"]:
-                    farmer_op = ["WATER"]
-                    track["water_actions_by_day"][day] += 1
-                else:
-                    farmer_op = ["HARVEST"]
-            else:
-                if tx != fx:
-                    farmer_op = ["EAST"] if tx > fx else ["WEST"]
-                else:
-                    farmer_op = ["SOUTH"] if ty > fy else ["NORTH"]
+        farmer_op = next_op_for_crop(me, managed_tiles, (fx, fy), day, crop, harvest_wait, seeds)
+        if farmer_op[0] == "WATER":
+            track["water_actions_by_day"][day] += 1
 
         return {"farmer": farmer_op, "hands": [], "market": market}
 
