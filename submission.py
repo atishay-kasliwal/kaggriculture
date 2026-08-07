@@ -1143,12 +1143,21 @@ def make_quadrant_agent(crop, wait_days=None, track=None, max_seed_stock=None,
 # my_agents/multi_worker_crop.py -- farmer on NW, hired hand on NE.
 # ============================================================================
 
-def make_multi_agent(crop, wait_days=None, track=None, max_seed_stock=None):
+SW_TILES = [(x, y) for x in range(5) for y in range(5, 10)]
+SE_TILES = [(x, y) for x in range(5, 10) for y in range(5, 10)]
+QUADRANT_POOLS = [QUADRANT_TILES, NE_TILES, SW_TILES, SE_TILES]
+
+
+def make_multi_agent(crop, wait_days=None, track=None, max_seed_stock=None,
+                     target_quadrants=2, operating_reserve=800):
     info = CROP_INFO[crop]
     seed_cost = info["seed_cost"]
     harvest_wait = wait_days if wait_days is not None else info["max_yield_day"]
+    target_quadrants = max(1, min(4, target_quadrants))
+    managed_pools = QUADRANT_POOLS[:target_quadrants]
+    all_tiles = [tile for pool in managed_pools for tile in pool]
     if max_seed_stock is None:
-        max_seed_stock = data_driven_seed_cap(QUADRANT_TILES + NE_TILES)
+        max_seed_stock = data_driven_seed_cap(all_tiles)
 
     if track is None:
         track = {}
@@ -1166,15 +1175,24 @@ def make_multi_agent(crop, wait_days=None, track=None, max_seed_stock=None):
         track["money_by_day"][day] = me["money"]
 
         market = []
-        if "NE" not in me["unlocked_quadrants"]:
-            market.append(["BUY_LAND"])
-        if me["hires_today"] == 0:
+        unlocked_count = len(me["unlocked_quadrants"])
+        will_unlock = 0
+        if unlocked_count < target_quadrants:
+            next_land_cost = LAND_PRICES[unlocked_count - 1]
+            if me["money"] >= next_land_cost + operating_reserve:
+                market.append(["BUY_LAND"])
+                will_unlock = 1
+
+        desired_hands = min(target_quadrants - 1, unlocked_count - 1 + will_unlock)
+        hires_needed = max(0, desired_hands - len(me["hands"]))
+        for _ in range(hires_needed):
             market.append(["HIRE"])
-            track["hire_spent"] += 1
+        track["hire_spent"] += hires_needed
 
         seeds = private["seeds"].get(crop, 0)
-        all_tiles = QUADRANT_TILES + NE_TILES
-        empty_tiles = sum(1 for (x, y) in all_tiles if me["tiles"][y][x] is None)
+        active_pools = managed_pools[:unlocked_count + will_unlock]
+        active_tiles = [tile for pool in active_pools for tile in pool]
+        empty_tiles = sum(1 for (x, y) in active_tiles if me["tiles"][y][x] is None)
         room = max_seed_stock - seeds
         if room > 0 and empty_tiles > 0 and me["money"] >= seed_cost:
             n = min(room, empty_tiles, 4)
@@ -1189,9 +1207,10 @@ def make_multi_agent(crop, wait_days=None, track=None, max_seed_stock=None):
 
         farmer_op = next_op_for_crop(me, QUADRANT_TILES, me["farmer"], day, crop, harvest_wait, seeds)
 
-        hands_ops = []
-        if me["hands"]:
-            hands_ops = [next_op_for_crop(me, NE_TILES, me["hands"][0], day, crop, harvest_wait, seeds)]
+        hands_ops = [
+            next_op_for_crop(me, managed_pools[i + 1], pos, day, crop, harvest_wait, seeds)
+            for i, pos in enumerate(me["hands"][:target_quadrants - 1])
+        ]
 
         return {"farmer": farmer_op, "hands": hands_ops, "market": market}
 
@@ -1298,6 +1317,7 @@ def make_animal_agent(animal, track=None, care=True):
 
 DUAL_FARMER_TILE = (4, 4)
 DUAL_HAND_TILE = (3, 4)
+DUAL_EXTRA_HAND_TILES = [(3, 4), (2, 4), (1, 4)]
 DUAL_SHED_WAYPOINT = (4, 4)
 
 
@@ -1355,21 +1375,21 @@ def _dual_farmer_op(me, inv, shed, animal, market, track):
     return ["PASS"]
 
 
-def _dual_hand_op(me, inv, shed, hand_pos, animal, market, track):
+def _dual_hand_op(me, inv, shed, hand_pos, animal, market, track, target=DUAL_HAND_TILE):
     info = ANIMAL_INFO[animal]
     structure = info["structure"]
     build_op = "BUILD_COOP" if structure == "COOP" else "BUILD_PASTURE"
-    tx, ty = DUAL_HAND_TILE
+    tx, ty = target
     tile = me["tiles"][ty][tx]
-    at_target = tuple(hand_pos) == DUAL_HAND_TILE
+    at_target = tuple(hand_pos) == target
     at_shed = _dual_shed_adjacent(hand_pos)
 
     if tile is None:
-        return [build_op] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+        return [build_op] if at_target else _dual_step_toward(hand_pos, target)
 
     if isinstance(tile, dict) and tile.get("kind") == structure and tile.get("animal") is None:
         if inv.get(animal, 0) > 0:
-            return ["PLACE", animal] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+            return ["PLACE", animal] if at_target else _dual_step_toward(hand_pos, target)
         if shed.get(animal, 0) > 0:
             return ["PICKUP", animal, 1] if at_shed else _dual_step_toward(hand_pos, DUAL_SHED_WAYPOINT)
         if me["money"] >= info["buy_cost"]:
@@ -1380,7 +1400,7 @@ def _dual_hand_op(me, inv, shed, hand_pos, animal, market, track):
     if isinstance(tile, dict) and tile.get("kind") == structure and tile.get("animal") == animal:
         if not tile["fed_today"]:
             if inv.get("WHEAT", 0) > 0:
-                return ["FEED"] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+                return ["FEED"] if at_target else _dual_step_toward(hand_pos, target)
             if shed.get("WHEAT", 0) > 0:
                 return ["PICKUP", "WHEAT", WHEAT_STOCK_BATCH] if at_shed else _dual_step_toward(hand_pos, DUAL_SHED_WAYPOINT)
             wheat_price = 25
@@ -1390,16 +1410,17 @@ def _dual_hand_op(me, inv, shed, hand_pos, animal, market, track):
                 track["spent_wheat"] += cost
             return _dual_step_toward(hand_pos, DUAL_SHED_WAYPOINT) if not at_shed else ["PASS"]
         if not tile["cared_today"]:
-            return ["CARE"] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+            return ["CARE"] if at_target else _dual_step_toward(hand_pos, target)
         if tile.get("fertilizer_available"):
-            return ["COLLECT_FERTILIZER"] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+            return ["COLLECT_FERTILIZER"] if at_target else _dual_step_toward(hand_pos, target)
         if tile["yield_units"] > 0:
-            return ["HARVEST"] if at_target else _dual_step_toward(hand_pos, DUAL_HAND_TILE)
+            return ["HARVEST"] if at_target else _dual_step_toward(hand_pos, target)
     return ["PASS"]
 
 
-def make_dual_animal_agent(animal_a, animal_b=None, track=None):
+def make_dual_animal_agent(animal_a, animal_b=None, track=None, extra_animals=None):
     animal_b = animal_b or animal_a
+    hand_animals = ([animal_b] + list(extra_animals or []))[:len(DUAL_EXTRA_HAND_TILES)]
 
     if track is None:
         track = {}
@@ -1421,11 +1442,12 @@ def make_dual_animal_agent(animal_a, animal_b=None, track=None):
         farmer_inv = private["inventories"][0] if private["inventories"] else {}
 
         market = []
-        if me["hires_today"] == 0:
+        hires_needed = max(0, len(hand_animals) - len(me["hands"]))
+        for _ in range(hires_needed):
             market.append(["HIRE"])
-            track["hire_spent"] += 1
+        track["hire_spent"] += hires_needed
 
-        for prod in {ANIMAL_INFO[animal_a]["product"], ANIMAL_INFO[animal_b]["product"]}:
+        for prod in {ANIMAL_INFO[a]["product"] for a in [animal_a] + hand_animals}:
             qty = shed.get(prod, 0)
             if qty > 0:
                 market.append(["SELL", prod, qty])
@@ -1438,9 +1460,11 @@ def make_dual_animal_agent(animal_a, animal_b=None, track=None):
         farmer_op = _dual_farmer_op(me, farmer_inv, shed, animal_a, market, track)
 
         hands_ops = []
-        if me["hands"]:
-            hand_inv = private["inventories"][1] if len(private["inventories"]) > 1 else {}
-            hands_ops = [_dual_hand_op(me, hand_inv, shed, me["hands"][0], animal_b, market, track)]
+        for i, (hand_pos, animal, target) in enumerate(
+            zip(me["hands"], hand_animals, DUAL_EXTRA_HAND_TILES), start=1
+        ):
+            hand_inv = private["inventories"][i] if len(private["inventories"]) > i else {}
+            hands_ops.append(_dual_hand_op(me, hand_inv, shed, hand_pos, animal, market, track, target))
 
         return {"farmer": farmer_op, "hands": hands_ops, "market": market}
 
@@ -1499,24 +1523,31 @@ def mimic_opponent_policy(opponent_farm):
 def default_candidates():
     candidates = {}
 
-    for crop, info in CROP_INFO.items():
-        wait = info["max_yield_day"]
-        candidates[f"single_{crop}"] = (lambda crop=crop, wait=wait:
-                                         make_crop_agent(crop, wait_days=wait))
-        candidates[f"quadrant_{crop}"] = (lambda crop=crop, wait=wait:
-                                           make_quadrant_agent(crop, wait_days=wait, tiles=QUADRANT_TILES))
-
-    candidates["multi_worker_MELON"] = (
-        lambda: make_multi_agent("MELON", wait_days=CROP_INFO["MELON"]["max_yield_day"])
-    )
-
-    for animal in ANIMAL_INFO:
-        candidates[f"animal_{animal}"] = lambda animal=animal: make_animal_agent(animal)
+    for quadrants in (2, 3, 4):
+        candidates[f"multi_worker_MELON_{quadrants}q"] = (
+            lambda quadrants=quadrants: make_multi_agent(
+                "MELON", wait_days=CROP_INFO["MELON"]["max_yield_day"],
+                target_quadrants=quadrants,
+            )
+        )
 
     for a, b in [("COW", "COW"), ("COW", "SHEEP")]:
         candidates[f"dual_{a}_{b}"] = (
             lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
         )
+
+    candidates["triple_COW_SHEEP_GOOSE"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="SHEEP", extra_animals=["GOOSE"])
+    )
+    candidates["triple_COW_COW_SHEEP"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="COW", extra_animals=["SHEEP"])
+    )
+    candidates["quad_COW_COW_COW_SHEEP"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="COW", extra_animals=["COW", "SHEEP"])
+    )
+    candidates["quad_COW_COW_SHEEP_SHEEP"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="COW", extra_animals=["SHEEP", "SHEEP"])
+    )
 
     return candidates
 

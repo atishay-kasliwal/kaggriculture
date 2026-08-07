@@ -19,6 +19,7 @@ from my_agents.animal_loop import ANIMAL_INFO, WHEAT_STOCK_BATCH
 
 FARMER_TILE = (4, 4)   # shed-adjacent -- matches animal_loop.py exactly
 HAND_TILE = (3, 4)     # NW, not shed-adjacent -- the hand has to shuttle
+EXTRA_HAND_TILES = [(3, 4), (2, 4), (1, 4)]
 SHED_WAYPOINT = (4, 4)  # always-unlocked shed-adjacent tile to fetch from
 
 
@@ -78,7 +79,7 @@ def _farmer_op(me, inv, shed, animal, market, track):
     return ["PASS"]
 
 
-def _hand_op(me, inv, shed, hand_pos, animal, market, track):
+def _hand_op(me, inv, shed, hand_pos, animal, market, track, target=HAND_TILE):
     """Same phases as _farmer_op, but every action that would need
     shed-adjacency (PICKUP) or tile-standing (BUILD/PLACE/FEED/CARE/
     COLLECT_FERTILIZER/HARVEST) first checks position and walks there if
@@ -86,17 +87,17 @@ def _hand_op(me, inv, shed, hand_pos, animal, market, track):
     info = ANIMAL_INFO[animal]
     structure = info["structure"]
     build_op = "BUILD_COOP" if structure == "COOP" else "BUILD_PASTURE"
-    tx, ty = HAND_TILE
+    tx, ty = target
     tile = me["tiles"][ty][tx]
-    at_target = tuple(hand_pos) == HAND_TILE
+    at_target = tuple(hand_pos) == target
     at_shed = _shed_adjacent(hand_pos)
 
     if tile is None:
-        return [build_op] if at_target else _step_toward(hand_pos, HAND_TILE)
+        return [build_op] if at_target else _step_toward(hand_pos, target)
 
     if isinstance(tile, dict) and tile.get("kind") == structure and tile.get("animal") is None:
         if inv.get(animal, 0) > 0:
-            return ["PLACE", animal] if at_target else _step_toward(hand_pos, HAND_TILE)
+            return ["PLACE", animal] if at_target else _step_toward(hand_pos, target)
         if shed.get(animal, 0) > 0:
             return ["PICKUP", animal, 1] if at_shed else _step_toward(hand_pos, SHED_WAYPOINT)
         if me["money"] >= info["buy_cost"]:
@@ -107,7 +108,7 @@ def _hand_op(me, inv, shed, hand_pos, animal, market, track):
     if isinstance(tile, dict) and tile.get("kind") == structure and tile.get("animal") == animal:
         if not tile["fed_today"]:
             if inv.get("WHEAT", 0) > 0:
-                return ["FEED"] if at_target else _step_toward(hand_pos, HAND_TILE)
+                return ["FEED"] if at_target else _step_toward(hand_pos, target)
             if shed.get("WHEAT", 0) > 0:
                 return ["PICKUP", "WHEAT", WHEAT_STOCK_BATCH] if at_shed else _step_toward(hand_pos, SHED_WAYPOINT)
             wheat_price = 25
@@ -117,18 +118,20 @@ def _hand_op(me, inv, shed, hand_pos, animal, market, track):
                 track["spent_wheat"] += cost
             return _step_toward(hand_pos, SHED_WAYPOINT) if not at_shed else ["PASS"]
         if not tile["cared_today"]:
-            return ["CARE"] if at_target else _step_toward(hand_pos, HAND_TILE)
+            return ["CARE"] if at_target else _step_toward(hand_pos, target)
         if tile.get("fertilizer_available"):
-            return ["COLLECT_FERTILIZER"] if at_target else _step_toward(hand_pos, HAND_TILE)
+            return ["COLLECT_FERTILIZER"] if at_target else _step_toward(hand_pos, target)
         if tile["yield_units"] > 0:
-            return ["HARVEST"] if at_target else _step_toward(hand_pos, HAND_TILE)
+            return ["HARVEST"] if at_target else _step_toward(hand_pos, target)
     return ["PASS"]
 
 
-def make_agent(animal_a, animal_b=None, track=None):
+def make_agent(animal_a, animal_b=None, track=None, extra_animals=None):
     """animal_a: farmer's animal. animal_b: hand's animal (defaults to the
     same species as animal_a -- two of the same, doubled up)."""
     animal_b = animal_b or animal_a
+    hand_animals = [animal_b] + list(extra_animals or [])
+    hand_animals = hand_animals[:len(EXTRA_HAND_TILES)]
 
     if track is None:
         track = {}
@@ -150,11 +153,12 @@ def make_agent(animal_a, animal_b=None, track=None):
         farmer_inv = private["inventories"][0] if private["inventories"] else {}
 
         market = []
-        if me["hires_today"] == 0:
+        hires_needed = max(0, len(hand_animals) - len(me["hands"]))
+        for _ in range(hires_needed):
             market.append(["HIRE"])
-            track["hire_spent"] += 1  # always the day's first hire: fib(0)*mult = 1
+        track["hire_spent"] += hires_needed
 
-        for product in {ANIMAL_INFO[animal_a]["product"], ANIMAL_INFO[animal_b]["product"]}:
+        for product in {ANIMAL_INFO[a]["product"] for a in [animal_a] + hand_animals}:
             qty = shed.get(product, 0)
             if qty > 0:
                 market.append(["SELL", product, qty])
@@ -167,9 +171,11 @@ def make_agent(animal_a, animal_b=None, track=None):
         farmer_op = _farmer_op(me, farmer_inv, shed, animal_a, market, track)
 
         hands_ops = []
-        if me["hands"]:
-            hand_inv = private["inventories"][1] if len(private["inventories"]) > 1 else {}
-            hands_ops = [_hand_op(me, hand_inv, shed, me["hands"][0], animal_b, market, track)]
+        for i, (hand_pos, animal, target) in enumerate(
+            zip(me["hands"], hand_animals, EXTRA_HAND_TILES), start=1
+        ):
+            hand_inv = private["inventories"][i] if len(private["inventories"]) > i else {}
+            hands_ops.append(_hand_op(me, hand_inv, shed, hand_pos, animal, market, track, target))
 
         return {"farmer": farmer_op, "hands": hands_ops, "market": market}
 

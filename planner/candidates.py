@@ -14,22 +14,21 @@ def default_candidates():
     """{label: zero-arg factory -> fresh agent(obs) policy}"""
     candidates = {}
 
-    for crop, info in CROP_INFO.items():
-        wait = info["max_yield_day"]
-        candidates[f"single_{crop}"] = (lambda crop=crop, wait=wait:
-                                         make_crop_agent(crop, wait_days=wait))
-        candidates[f"quadrant_{crop}"] = (lambda crop=crop, wait=wait:
-                                           make_quadrant_agent(crop, wait_days=wait, tiles=QUADRANT_TILES))
+    # A 50-seed / 100-real-game paired validation recorded 600 replans.
+    # None selected a single-tile crop, single-quadrant crop, or single-
+    # animal candidate. Omitting those 13 dominated candidates keeps the
+    # full search below Kaggle's 1s actTimeout after labor expansion.
 
     # NW+NE melon scaled with a hired hand -- see Phase 4/5: this beats the
     # single-farmer NW+NE variant by ~$5000/30d, so it's worth having in
     # the candidate pool even though quadrant_MELON alone is already strong.
-    candidates["multi_worker_MELON"] = (
-        lambda: make_multi_agent("MELON", wait_days=CROP_INFO["MELON"]["max_yield_day"])
-    )
-
-    for animal in ANIMAL_INFO:
-        candidates[f"animal_{animal}"] = lambda animal=animal: make_animal_agent(animal)
+    for quadrants in (2, 3, 4):
+        candidates[f"multi_worker_MELON_{quadrants}q"] = (
+            lambda quadrants=quadrants: make_multi_agent(
+                "MELON", wait_days=CROP_INFO["MELON"]["max_yield_day"],
+                target_quadrants=quadrants,
+            )
+        )
 
     # Phase 10: a hired hand tending its OWN animal (no BUY_LAND needed --
     # unlike multi_worker_MELON, animals only need a coop/pasture on
@@ -42,5 +41,25 @@ def default_candidates():
         candidates[f"dual_{a}_{b}"] = (
             lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
         )
+
+    # Extra hands are extremely cheap, but only useful when each owns a
+    # compact operation. Diversifying products also avoids driving one
+    # premium market all the way to its $1 floor.
+    candidates["triple_COW_SHEEP_GOOSE"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="SHEEP", extra_animals=["GOOSE"])
+    )
+    candidates["triple_COW_COW_SHEEP"] = (
+        lambda: make_dual_animal_agent("COW", animal_b="COW", extra_animals=["SHEEP"])
+    )
+    candidates["quad_COW_COW_COW_SHEEP"] = (
+        lambda: make_dual_animal_agent(
+            "COW", animal_b="COW", extra_animals=["COW", "SHEEP"]
+        )
+    )
+    candidates["quad_COW_COW_SHEEP_SHEEP"] = (
+        lambda: make_dual_animal_agent(
+            "COW", animal_b="COW", extra_animals=["SHEEP", "SHEEP"]
+        )
+    )
 
     return candidates
