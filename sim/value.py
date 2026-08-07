@@ -45,18 +45,27 @@ def expected_value(game_state, config, candidate_policy_fn, horizon_days,
     return candidate_final["farms"][0]["money"] - baseline_final["farms"][0]["money"]
 
 
-def rank_policies(game_state, config, named_policies, horizon_days, baseline_policy_fn=None):
+def rank_policies(game_state, config, named_policies, horizon_days,
+                   baseline_policy_fn=None, opponent_policy_fn=None):
     """named_policies: {label: policy_fn}. Returns [(label, expected_value), ...]
     sorted best first. Each policy is compared against the SAME baseline
-    rollout, computed once and reused (not once per candidate)."""
+    rollout, computed once and reused (not once per candidate).
+
+    opponent_policy_fn (Phase 9): defaults to idle/PASS like everywhere
+    else in this module, but planner/search.py passes a policy that mimics
+    the opponent's actually-visible strategy (planner/opponent_model.py).
+    Since the market in a rollout is genuinely shared between both
+    simulated players, running the opponent's mimicked policy alongside
+    each candidate makes their likely future selling show up as real price
+    pressure in the simulation -- no separate discount formula needed."""
     turns = horizon_days * turns_per_day_default(config)
     baseline_fn = baseline_policy_fn or _idle_policy
-    baseline_final = run_policy(game_state, config, baseline_fn, turns)
+    baseline_final = run_policy(game_state, config, baseline_fn, turns, opponent_policy_fn)
     baseline_money = baseline_final["farms"][0]["money"]
 
     results = []
     for label, policy_fn in named_policies.items():
-        candidate_final = run_policy(game_state, config, policy_fn, turns)
+        candidate_final = run_policy(game_state, config, policy_fn, turns, opponent_policy_fn)
         value = candidate_final["farms"][0]["money"] - baseline_money
         results.append((label, value))
     return sorted(results, key=lambda kv: -kv[1])

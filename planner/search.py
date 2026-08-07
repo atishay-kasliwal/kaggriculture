@@ -11,9 +11,10 @@ Phase 10 polish once this simpler version is proven out.
 from sim.value import rank_policies
 from sim.obs_adapter import from_obs
 from . import candidates as candidate_module
+from .opponent_model import mimic_opponent_policy
 
 
-def choose_strategy(obs, config, horizon_days, candidates=None):
+def choose_strategy(obs, config, horizon_days, candidates=None, model_opponent=True):
     """Returns (best_label, best_agent, ranked=[(label, value), ...] best-first).
     Uses rank_policies (one shared idle-baseline rollout) rather than calling
     expected_value per candidate -- that would recompute the same baseline
@@ -28,12 +29,22 @@ def choose_strategy(obs, config, horizon_days, candidates=None):
     lands on day 8. planner/executor.py always computes an explicit
     "remaining season length" horizon; any other caller has to make a
     conscious choice instead of silently inheriting that already-proven-wrong
-    default."""
+    default.
+
+    model_opponent (Phase 9): if True (default), the opponent's side of
+    every simulated rollout mimics their actually-visible strategy
+    (planner/opponent_model.py) instead of assuming they're idle."""
     game_state = from_obs(obs)
     cands = candidates or candidate_module.default_candidates()
 
+    opponent_policy_fn = None
+    if model_opponent:
+        opponent_id = 1 - obs["player"]
+        opponent_policy_fn = mimic_opponent_policy(game_state["farms"][opponent_id])
+
     named_policies = {label: factory() for label, factory in cands.items()}
-    results = rank_policies(game_state, config, named_policies, horizon_days)
+    results = rank_policies(game_state, config, named_policies, horizon_days,
+                             opponent_policy_fn=opponent_policy_fn)
 
     best_label = results[0][0]
     # Fresh instance for actual play -- the one used for scoring already
