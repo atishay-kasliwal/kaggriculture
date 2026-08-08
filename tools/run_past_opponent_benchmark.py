@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from kaggle_environments import make  # noqa: E402
 from export_react_dashboard_snapshot import export_snapshot  # noqa: E402
 from ladder_core import SCHEMA  # noqa: E402
+from my_agents.barathan_melon_wheat import make_agent as make_barathan_agent  # noqa: E402
 from my_agents.dual_worker_animal import make_agent as make_herd_agent  # noqa: E402
 from my_agents.hybrid_crop_animal import make_agent as make_hybrid_agent  # noqa: E402
 from my_agents.multi_worker_crop import make_agent as make_multi_agent  # noqa: E402
@@ -57,6 +58,10 @@ def _goose_crop_factory(_config):
 
 def _pasture_livestock_factory(_config):
     return make_herd_agent("COW", animal_b="SHEEP")
+
+
+def _barathan_melon_wheat_factory(_config):
+    return make_barathan_agent()
 
 
 OPPONENT_ARCHETYPES = {
@@ -97,6 +102,11 @@ TEAM_ARCHETYPE_OVERRIDES = {
         "label": "bugmaker_melon_rush_2q",
         "description": "Bugmaker replay profile: two-quadrant melon rush pressure.",
         "factory": _melon_rush_factory,
+    },
+    "barathan aslan": {
+        "label": "barathan_melon_wheat",
+        "description": "Barathan replay profile: 25-melon opener, day-10 land buy, all-map wheat flood.",
+        "factory": _barathan_melon_wheat_factory,
     },
 }
 

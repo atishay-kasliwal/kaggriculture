@@ -24,12 +24,32 @@ def _filtered_candidates(obs, candidates):
     plan.
     """
     focus = infer_opponent_focus(obs["farms"][1 - obs["player"]])
-    if obs["day"] <= 5 and focus and focus[0] == "CROP":
-        return {
+    crop_tempo_counters = {
+        "bugmaker_melon_recycle",
+        "multi_worker_MELON_2q",
+        "dual_COW_COW",
+    }
+    if obs["day"] <= 2 and focus is None:
+        representative = {
+            *crop_tempo_counters,
+            "quad_COW_COW_COW_SHEEP",
+            "quad_COW_COW_SHEEP_SHEEP",
+        }
+        reduced = {
             label: factory
             for label, factory in candidates.items()
-            if not (label.startswith("triple_") or label.startswith("quad_"))
+            if label in representative
         }
+        if reduced:
+            return reduced
+    if obs["day"] <= 5 and focus and focus[0] == "CROP":
+        reduced = {
+            label: factory
+            for label, factory in candidates.items()
+            if label in crop_tempo_counters
+        }
+        if reduced:
+            return reduced
     return candidates
 
 

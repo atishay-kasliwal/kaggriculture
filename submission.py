@@ -1474,6 +1474,193 @@ def make_dual_animal_agent(animal_a, animal_b=None, track=None, extra_animals=No
 
 
 # ============================================================================
+# my_agents/bugmaker_melon_recycle.py -- Bugmaker-inspired melon recycle line.
+# ============================================================================
+
+BUGMAKER_EARLY_MELON_STOCK = 25
+BUGMAKER_EARLY_HANDS = 2
+BUGMAKER_LATE_HANDS = 1
+BUGMAKER_HARVEST_WAIT = {
+    "MELON": 10,
+    "WHEAT": 2,
+    "CARROT": 2,
+}
+BUGMAKER_NW_WORKER_POOLS = [
+    [(x, y) for x in (3, 4) for y in range(5)],
+    [(x, y) for x in (0, 1) for y in range(5)],
+    [(2, y) for y in range(5)],
+]
+
+
+def _bugmaker_step_toward(pos, target):
+    x, y = pos
+    tx, ty = target
+    if x != tx:
+        return ["EAST"] if tx > x else ["WEST"]
+    if y != ty:
+        return ["SOUTH"] if ty > y else ["NORTH"]
+    return ["PASS"]
+
+
+def _bugmaker_crop_wait(crop):
+    return BUGMAKER_HARVEST_WAIT.get(crop, CROP_INFO[crop]["max_yield_day"])
+
+
+def _bugmaker_tile_need(tile, day, planting_crop, seeds):
+    if tile is None:
+        return 3 if seeds.get(planting_crop, 0) > 0 else None
+    if tile == "LOCKED":
+        return None
+    if isinstance(tile, dict) and tile.get("kind") == "WEED":
+        return 2
+    if isinstance(tile, dict) and tile.get("kind") == "PLANT":
+        crop = tile.get("crop")
+        if not tile.get("watered_today"):
+            return 0
+        if crop in CROP_INFO:
+            age = day - tile["planted_day"]
+            if tile.get("yield_units", 0) > 0 and age >= _bugmaker_crop_wait(crop):
+                return 1
+    return None
+
+
+def _bugmaker_next_rotation_op(me, tiles, pos, day, planting_crop, seeds):
+    candidates = []
+    fx, fy = pos
+    for x, y in tiles:
+        need = _bugmaker_tile_need(me["tiles"][y][x], day, planting_crop, seeds)
+        if need is None:
+            continue
+        candidates.append((need, abs(x - fx) + abs(y - fy), x, y))
+    if not candidates:
+        return ["PASS"]
+    candidates.sort()
+    _need, _dist, tx, ty = candidates[0]
+    if (fx, fy) != (tx, ty):
+        return _bugmaker_step_toward((fx, fy), (tx, ty))
+
+    tile = me["tiles"][fy][fx]
+    if tile is None:
+        return ["PLANT", planting_crop]
+    if isinstance(tile, dict) and tile.get("kind") == "WEED":
+        return ["DIG"]
+    if isinstance(tile, dict) and tile.get("kind") == "PLANT":
+        if not tile.get("watered_today"):
+            return ["WATER"]
+        return ["HARVEST"]
+    return ["PASS"]
+
+
+def _bugmaker_sell_products(shed, market, track):
+    for product in ("MELON", "WHEAT", "CARROT"):
+        qty = shed.get(product, 0)
+        if qty > 0:
+            market.append(["SELL", product, qty])
+            sold = track["units_sold_by_product"]
+            sold[product] = sold.get(product, 0) + qty
+
+
+def _bugmaker_land_orders(me, day, target_quadrants):
+    if day < 12:
+        return []
+    orders = []
+    money_after_orders = me["money"]
+    unlocked_count = len(me["unlocked_quadrants"])
+    while unlocked_count < target_quadrants:
+        cost = LAND_PRICES[unlocked_count - 1]
+        if money_after_orders < cost:
+            break
+        orders.append(["BUY_LAND"])
+        money_after_orders -= cost
+        unlocked_count += 1
+    return orders
+
+
+def _bugmaker_planting_crop(day):
+    return "WHEAT" if day >= 16 else "MELON"
+
+
+def _bugmaker_worker_pools(active_quadrants):
+    if active_quadrants <= 1:
+        return BUGMAKER_NW_WORKER_POOLS
+    return QUADRANT_POOLS[:max(1, min(3, active_quadrants))]
+
+
+def make_bugmaker_melon_recycle_agent(track=None, target_quadrants=4):
+    if track is None:
+        track = {}
+    track.setdefault("money_by_day", {})
+    track.setdefault("seeds_bought_by_crop", {})
+    track.setdefault("units_sold_by_product", {})
+    track.setdefault("hire_orders", 0)
+    track.setdefault("land_orders", 0)
+
+    def agent(obs):
+        player = obs["player"]
+        me = obs["farms"][player]
+        private = obs["private"]
+        day = obs["day"]
+        hour = obs["hour"]
+        track["money_by_day"][day] = me["money"]
+
+        planting_crop = _bugmaker_planting_crop(day)
+        market = []
+        _bugmaker_sell_products(private["shed"], market, track)
+
+        desired_hands = BUGMAKER_EARLY_HANDS if day <= 24 else BUGMAKER_LATE_HANDS
+        hires_needed = max(0, desired_hands - len(me["hands"]))
+        for _ in range(hires_needed):
+            market.append(["HIRE"])
+            track["hire_orders"] += 1
+
+        land_orders = _bugmaker_land_orders(me, day, target_quadrants)
+        market.extend(land_orders)
+        track["land_orders"] += len(land_orders)
+
+        seeds = private["seeds"]
+        active_quadrants = min(target_quadrants, len(me["unlocked_quadrants"]) + len(land_orders))
+        active_tiles = [
+            tile for pool in QUADRANT_POOLS[:active_quadrants] for tile in pool
+        ]
+        empty_tiles = sum(1 for x, y in active_tiles if me["tiles"][y][x] is None)
+
+        if planting_crop == "MELON":
+            seed_cost = CROP_INFO["MELON"]["seed_cost"]
+            desired_stock = BUGMAKER_EARLY_MELON_STOCK if day <= 4 else min(8, empty_tiles)
+            needed = max(0, min(empty_tiles, desired_stock - seeds.get("MELON", 0)))
+            if needed > 0 and day <= 14 and me["money"] >= seed_cost:
+                qty = min(needed, me["money"] // seed_cost)
+                if qty > 0:
+                    market.append(["BUY_SEED", "MELON", qty])
+                    bought = track["seeds_bought_by_crop"]
+                    bought["MELON"] = bought.get("MELON", 0) + qty
+        else:
+            seed_cost = CROP_INFO[planting_crop]["seed_cost"]
+            desired_stock = min(8, empty_tiles)
+            needed = max(0, min(empty_tiles, desired_stock - seeds.get(planting_crop, 0)))
+            if needed > 0 and me["money"] >= seed_cost:
+                qty = min(needed, me["money"] // seed_cost)
+                if qty > 0:
+                    market.append(["BUY_SEED", planting_crop, qty])
+                    bought = track["seeds_bought_by_crop"]
+                    bought[planting_crop] = bought.get(planting_crop, 0) + qty
+
+        pools_for_workers = _bugmaker_worker_pools(active_quadrants)
+        farmer_op = _bugmaker_next_rotation_op(
+            me, pools_for_workers[0], me["farmer"], day, planting_crop, seeds
+        )
+        hands_ops = []
+        for index, pos in enumerate(me["hands"]):
+            pool = pools_for_workers[min(index + 1, len(pools_for_workers) - 1)]
+            hands_ops.append(_bugmaker_next_rotation_op(me, pool, pos, day, planting_crop, seeds))
+
+        return {"farmer": farmer_op, "hands": hands_ops, "market": market}
+
+    agent.track = track
+    return agent
+
+
+# ============================================================================
 # planner/opponent_model.py -- infer + mimic the opponent's visible strategy.
 # ============================================================================
 
@@ -1548,21 +1735,10 @@ def default_candidates():
             )
         )
 
-    for crop in ("WHEAT", "CARROT"):
-        candidates[f"multi_worker_{crop}_2q"] = (
-            lambda crop=crop: make_multi_agent(
-                crop, wait_days=CROP_INFO[crop]["max_yield_day"],
-                target_quadrants=2,
-            )
-        )
-
     for a, b in [("COW", "COW"), ("COW", "SHEEP")]:
         candidates[f"dual_{a}_{b}"] = (
             lambda a=a, b=b: make_dual_animal_agent(a, animal_b=b)
         )
-    candidates["dual_GOOSE_GOOSE"] = (
-        lambda: make_dual_animal_agent("GOOSE", animal_b="GOOSE")
-    )
 
     candidates["triple_COW_SHEEP_GOOSE"] = (
         lambda: make_dual_animal_agent("COW", animal_b="SHEEP", extra_animals=["GOOSE"])
@@ -1576,6 +1752,7 @@ def default_candidates():
     candidates["quad_COW_COW_SHEEP_SHEEP"] = (
         lambda: make_dual_animal_agent("COW", animal_b="COW", extra_animals=["SHEEP", "SHEEP"])
     )
+    candidates["bugmaker_melon_recycle"] = make_bugmaker_melon_recycle_agent
 
     return candidates
 
@@ -1586,12 +1763,32 @@ def default_candidates():
 
 def _filtered_candidates(obs, candidates):
     focus = infer_opponent_focus(obs["farms"][1 - obs["player"]])
-    if obs["day"] <= 5 and focus and focus[0] == "CROP":
-        return {
+    crop_tempo_counters = {
+        "bugmaker_melon_recycle",
+        "multi_worker_MELON_2q",
+        "dual_COW_COW",
+    }
+    if obs["day"] <= 2 and focus is None:
+        representative = {
+            *crop_tempo_counters,
+            "quad_COW_COW_COW_SHEEP",
+            "quad_COW_COW_SHEEP_SHEEP",
+        }
+        reduced = {
             label: factory
             for label, factory in candidates.items()
-            if not (label.startswith("triple_") or label.startswith("quad_"))
+            if label in representative
         }
+        if reduced:
+            return reduced
+    if obs["day"] <= 5 and focus and focus[0] == "CROP":
+        reduced = {
+            label: factory
+            for label, factory in candidates.items()
+            if label in crop_tempo_counters
+        }
+        if reduced:
+            return reduced
     return candidates
 
 
@@ -1786,3 +1983,297 @@ def agent(obs, configuration=None):
         except Exception:
             pass
     return {"farmer": ["PASS"], "hands": [], "market": []}
+
+
+# ============================================================================
+# V6 submission override: Barathan Aslan melon -> land -> wheat replay copy.
+# This final `agent` definition intentionally shadows the planner entry point
+# above. It keeps the submitted file single-file/self-contained while removing
+# the v5 selector risk that chose cattle in the latest Barathan loss.
+# ============================================================================
+
+_V6_MAX_MARKET_ORDERS = 10
+_V6_EARLY_HANDS = 5
+_V6_LATE_HANDS = 11
+_V6_MELON_STOCK = 25
+_V6_HARVEST_WAIT = {"MELON": 10, "WHEAT": 2}
+_V6_NW_ANCHORS = [(4, 4), (3, 4), (1, 4), (4, 1), (1, 1), (2, 2)]
+_V6_FULL_FARM_ANCHORS = [
+    (4, 4), (3, 4), (1, 4), (4, 1), (1, 1), (2, 2),
+    (7, 4), (9, 4), (7, 1), (9, 1), (2, 7), (7, 7),
+]
+
+
+def _v6_step_toward(pos, target):
+    x, y = pos
+    tx, ty = target
+    if x != tx:
+        return ["EAST"] if tx > x else ["WEST"]
+    if y != ty:
+        return ["SOUTH"] if ty > y else ["NORTH"]
+    return ["PASS"]
+
+
+def _v6_shed_adjacent(pos, board_size=10):
+    half = board_size // 2
+    return tuple(pos) in {(half - 1, half - 1), (half, half - 1), (half - 1, half), (half, half)}
+
+
+def _v6_crop_wait(crop):
+    return _V6_HARVEST_WAIT.get(crop, CROP_INFO[crop]["max_yield_day"])
+
+
+def _v6_partition_tiles(tiles, anchors, unit_count):
+    anchors = anchors[:unit_count]
+    pools = [[] for _ in anchors]
+    for tile in tiles:
+        tx, ty = tile
+        best = min(
+            range(len(anchors)),
+            key=lambda idx: (abs(tx - anchors[idx][0]) + abs(ty - anchors[idx][1]), idx),
+        )
+        pools[best].append(tile)
+    return [pool or list(tiles) for pool in pools]
+
+
+def _v6_active_tiles(me, active_quadrants):
+    tiles = []
+    for pool in QUADRANT_POOLS[:active_quadrants]:
+        for x, y in pool:
+            if me["tiles"][y][x] != "LOCKED":
+                tiles.append((x, y))
+    return tiles
+
+
+def _v6_worker_pools(me, active_quadrants, unit_count):
+    tiles = _v6_active_tiles(me, active_quadrants)
+    anchors = _V6_NW_ANCHORS if active_quadrants <= 1 else _V6_FULL_FARM_ANCHORS
+    return _v6_partition_tiles(tiles, anchors, unit_count)
+
+
+def _v6_tile_need(tile, day, planting_crop, seeds):
+    if tile is None:
+        return 3 if seeds.get(planting_crop, 0) > 0 else None
+    if tile == "LOCKED":
+        return None
+    if isinstance(tile, dict) and tile.get("kind") == "WEED":
+        return 2
+    if isinstance(tile, dict) and tile.get("kind") == "PLANT":
+        crop = tile.get("crop")
+        if not tile.get("watered_today"):
+            return 0
+        if crop in CROP_INFO:
+            age = day - tile["planted_day"]
+            if tile.get("yield_units", 0) > 0 and age >= _v6_crop_wait(crop):
+                return 1
+    return None
+
+
+def _v6_next_crop_op(me, tiles, pos, day, planting_crop, seeds, inventory):
+    if any(inventory.get(item, 0) > 0 for item in ("MELON", "WHEAT", "CARROT")):
+        if _v6_shed_adjacent(pos):
+            return ["DROP"]
+        return _v6_step_toward(pos, (4, 4))
+
+    candidates = []
+    fx, fy = pos
+    for x, y in tiles:
+        need = _v6_tile_need(me["tiles"][y][x], day, planting_crop, seeds)
+        if need is not None:
+            candidates.append((need, abs(x - fx) + abs(y - fy), x, y))
+    if not candidates:
+        return ["PASS"]
+    candidates.sort()
+    _need, _dist, tx, ty = candidates[0]
+    if (fx, fy) != (tx, ty):
+        return _v6_step_toward((fx, fy), (tx, ty))
+
+    tile = me["tiles"][fy][fx]
+    if tile is None:
+        return ["PLANT", planting_crop]
+    if isinstance(tile, dict) and tile.get("kind") == "WEED":
+        return ["DIG"]
+    if isinstance(tile, dict) and tile.get("kind") == "PLANT":
+        if not tile.get("watered_today"):
+            return ["WATER"]
+        return ["HARVEST"]
+    return ["PASS"]
+
+
+def _v6_append_order(market, order):
+    if len(market) < _V6_MAX_MARKET_ORDERS:
+        market.append(order)
+
+
+def _v6_sell_shed(shed, market):
+    for product in ("MELON", "WHEAT", "CARROT"):
+        qty = shed.get(product, 0)
+        if qty > 0:
+            _v6_append_order(market, ["SELL", product, qty])
+
+
+def _v6_estimated_sell_value(shed, prices):
+    return sum(shed.get(product, 0) * prices.get(product, 1) for product in ("MELON", "WHEAT", "CARROT"))
+
+
+def _v6_land_orders(me, day, prices, shed):
+    if day < 10:
+        return []
+    orders = []
+    available = me["money"] + _v6_estimated_sell_value(shed, prices)
+    unlocked_count = len(me["unlocked_quadrants"])
+    while unlocked_count < 4:
+        cost = LAND_PRICES[unlocked_count - 1]
+        if available < cost:
+            break
+        orders.append(["BUY_LAND"])
+        available -= cost
+        unlocked_count += 1
+    return orders
+
+
+def _v6_planting_crop(day):
+    return "WHEAT" if day >= 10 else "MELON"
+
+
+def _v6_seed_order(me, seeds, day, crop, active_tiles):
+    empty_tiles = sum(1 for x, y in active_tiles if me["tiles"][y][x] is None)
+    if empty_tiles <= 0:
+        return None
+
+    if crop == "MELON":
+        if day > 1:
+            return None
+        planted = sum(
+            1
+            for x, y in active_tiles
+            if isinstance(me["tiles"][y][x], dict)
+            and me["tiles"][y][x].get("kind") == "PLANT"
+            and me["tiles"][y][x].get("crop") == "MELON"
+        )
+        desired_stock = max(0, _V6_MELON_STOCK - planted)
+    else:
+        if day > 27:
+            return None
+        desired_stock = min(80, empty_tiles)
+
+    needed = max(0, min(empty_tiles, desired_stock - seeds.get(crop, 0)))
+    seed_cost = CROP_INFO[crop]["seed_cost"]
+    if needed <= 0 or me["money"] < seed_cost:
+        return None
+    qty = int(min(needed, me["money"] // seed_cost))
+    return ["BUY_SEED", crop, qty] if qty > 0 else None
+
+
+def _v6_action(obs):
+    player = obs["player"]
+    me = obs["farms"][player]
+    private = obs["private"]
+    day = obs["day"]
+    planting_crop = _v6_planting_crop(day)
+    market = []
+
+    _v6_sell_shed(private["shed"], market)
+    land_orders = _v6_land_orders(me, day, obs["market"]["prices"], private["shed"])
+    for order in land_orders:
+        _v6_append_order(market, order)
+
+    active_quadrants = min(4, len(me["unlocked_quadrants"]) + len(land_orders))
+    active_tiles = _v6_active_tiles(me, active_quadrants)
+    seed_order = _v6_seed_order(me, private["seeds"], day, planting_crop, active_tiles)
+    if seed_order is not None:
+        _v6_append_order(market, seed_order)
+
+    desired_hands = _V6_EARLY_HANDS if day < 10 else _V6_LATE_HANDS
+    for _ in range(max(0, desired_hands - len(me["hands"]))):
+        _v6_append_order(market, ["HIRE"])
+
+    unit_count = 1 + len(me["hands"])
+    pools = _v6_worker_pools(me, active_quadrants, max(1, unit_count))
+    inventories = private["inventories"]
+    farmer_inv = inventories[0] if inventories else {}
+    farmer_op = _v6_next_crop_op(me, pools[0], me["farmer"], day, planting_crop, private["seeds"], farmer_inv)
+
+    hands_ops = []
+    for index, pos in enumerate(me["hands"]):
+        inv = inventories[index + 1] if len(inventories) > index + 1 else {}
+        pool = pools[min(index + 1, len(pools) - 1)]
+        hands_ops.append(_v6_next_crop_op(me, pool, pos, day, planting_crop, private["seeds"], inv))
+
+    return {"farmer": farmer_op, "hands": hands_ops, "market": market}
+
+
+def agent(obs, configuration=None):
+    try:
+        return _v6_action(obs)
+    except Exception:
+        return {"farmer": ["PASS"], "hands": [], "market": []}
+
+
+# ============================================================================
+# Current submission override: champion all-11 labor schedule.
+# V7-A remains in my_agents/v7_melon_dynamic.py as a controlled challenger,
+# but the first sweep favored all-11 for final cash, so the Kaggle-ready file
+# should not default to the reduced-labor experiment.
+# ============================================================================
+
+_V7_LATE_HANDS = 11
+_V7_DAY24_HANDS = 11
+_V7_DAY28_HANDS = 11
+_V7_DAY29_HANDS = 11
+
+
+def _v7_desired_hands(day):
+    if day < 10:
+        return _V6_EARLY_HANDS
+    if day < 24:
+        return _V7_LATE_HANDS
+    if day < 28:
+        return _V7_DAY24_HANDS
+    if day == 28:
+        return _V7_DAY28_HANDS
+    return _V7_DAY29_HANDS
+
+
+def _v7_action(obs):
+    player = obs["player"]
+    me = obs["farms"][player]
+    private = obs["private"]
+    day = obs["day"]
+    planting_crop = _v6_planting_crop(day)
+    market = []
+
+    _v6_sell_shed(private["shed"], market)
+    land_orders = _v6_land_orders(me, day, obs["market"]["prices"], private["shed"])
+    for order in land_orders:
+        _v6_append_order(market, order)
+
+    active_quadrants = min(4, len(me["unlocked_quadrants"]) + len(land_orders))
+    active_tiles = _v6_active_tiles(me, active_quadrants)
+    seed_order = _v6_seed_order(me, private["seeds"], day, planting_crop, active_tiles)
+    if seed_order is not None:
+        _v6_append_order(market, seed_order)
+
+    for _ in range(max(0, _v7_desired_hands(day) - len(me["hands"]))):
+        _v6_append_order(market, ["HIRE"])
+
+    unit_count = 1 + len(me["hands"])
+    pools = _v6_worker_pools(me, active_quadrants, max(1, unit_count))
+    inventories = private["inventories"]
+    farmer_inv = inventories[0] if inventories else {}
+    farmer_op = _v6_next_crop_op(me, pools[0], me["farmer"], day, planting_crop, private["seeds"], farmer_inv)
+
+    hands_ops = []
+    for index, pos in enumerate(me["hands"]):
+        inv = inventories[index + 1] if len(inventories) > index + 1 else {}
+        pool = pools[min(index + 1, len(pools) - 1)]
+        hands_ops.append(_v6_next_crop_op(me, pool, pos, day, planting_crop, private["seeds"], inv))
+
+    return {"farmer": farmer_op, "hands": hands_ops, "market": market}
+
+
+def agent(obs, configuration=None):
+    try:
+        return _v7_action(obs)
+    except Exception:
+        return {"farmer": ["PASS"], "hands": [], "market": []}

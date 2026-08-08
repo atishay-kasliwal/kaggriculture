@@ -5,12 +5,16 @@ future edits to planner.candidates.default_candidates do not silently alter
 the benchmark. Shared engine bug fixes still apply to every version.
 """
 from my_agents.animal_loop import ANIMAL_INFO, make_agent as make_animal_agent
+from my_agents.barathan_melon_wheat import make_agent as make_barathan_agent
 from my_agents.bugmaker_melon_recycle import make_agent as make_bugmaker_agent
 from my_agents.dual_worker_animal import make_agent as make_herd_agent
 from my_agents.hybrid_crop_animal import make_agent as make_hybrid_agent
 from my_agents.multi_worker_crop import make_agent as make_multi_agent
 from my_agents.quadrant_crop import QUADRANT_TILES, make_agent as make_quadrant_agent
 from my_agents.single_crop_loop import CROP_INFO, make_agent as make_crop_agent
+from my_agents.v7_melon_dynamic import make_agent as make_v7_agent
+from my_agents.v8_melon_crop_engine import make_agent as make_v8_agent
+from my_agents.v9_adaptive_crop_engine import make_agent as make_v9_agent
 from planner.executor import make_planner_agent
 
 
@@ -160,12 +164,64 @@ def v5_candidates():
     return candidates
 
 
+def v6_candidates():
+    """Forced Barathan Aslan replay copy.
+
+    V5 added a melon-recycle candidate, but the live planner still chose cattle
+    in the latest Barathan loss. V6 removes that selector risk and runs the
+    replay-backed melon -> land -> wheat line directly.
+    """
+    return {
+        "barathan_melon_wheat": make_barathan_agent,
+    }
+
+
+def v7_candidates():
+    """V7 melon opener with tested dynamic-labor hooks.
+
+    The default schedule currently matches the strongest local sweep
+    (11 late hands), but the agent exposes the labor schedule for follow-up
+    search without changing the proven opening.
+    """
+    return {
+        "v7_melon_dynamic": make_v7_agent,
+    }
+
+
+def v8_candidates():
+    """V8 crop-engine challenger.
+
+    Keeps the champion melon opener, day-10 land expansion, and all-11 labor,
+    but switches the post-day-10 engine from wheat to strawberry based on the
+    first controlled crop sweep.
+    """
+    return {
+        "v8_strawberry_engine": lambda: make_v8_agent(post_day10_crop="STRAWBERRY"),
+    }
+
+
+def v9_candidates():
+    """V9 adaptive crop engine.
+
+    Uses the wheat champion line when opponent pressure resembles the
+    Barathan replay, otherwise switches to the higher-ceiling strawberry
+    engine discovered in the crop sweep.
+    """
+    return {
+        "v9_adaptive_crop_engine": make_v9_agent,
+    }
+
+
 VERSIONS = {
     "v1": v1_candidates,
     "v2": v2_candidates,
     "v3": v3_candidates,
     "v4": v4_candidates,
     "v5": v5_candidates,
+    "v6": v6_candidates,
+    "v7": v7_candidates,
+    "v8": v8_candidates,
+    "v9": v9_candidates,
 }
 
 
@@ -174,4 +230,23 @@ def make_version(name, config):
         candidates = VERSIONS[name]()
     except KeyError as exc:
         raise ValueError(f"Unknown planner version {name!r}; choose from {sorted(VERSIONS)}") from exc
+    if name in ("v6", "v7", "v8", "v9"):
+        factories = {
+            "v6": ("barathan_melon_wheat", make_barathan_agent),
+            "v7": ("v7_melon_dynamic", make_v7_agent),
+            "v8": ("v8_strawberry_engine", lambda: make_v8_agent(post_day10_crop="STRAWBERRY")),
+            "v9": ("v9_adaptive_crop_engine", make_v9_agent),
+        }
+        label, factory = factories[name]
+        base_agent = factory()
+        state = {"history": []}
+
+        def agent(obs):
+            if not state["history"]:
+                state["history"].append((obs["day"], label, []))
+            return base_agent(obs)
+
+        agent.track = base_agent.track
+        agent.state = state
+        return agent
     return make_planner_agent(config, candidates=candidates)
